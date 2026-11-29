@@ -45,7 +45,7 @@ function AvisoLegal() {
               <li><strong className="text-foreground">NIF:</strong> 71572693M.</li>
               <li><strong className="text-foreground">Actividad:</strong> proyecto personal sin ánimo de lucro de información sobre transporte público.</li>
               <li><strong className="text-foreground">Domicilio:</strong> C/ San Quince, nº 7, Chalet, 47195 — Arroyo de la Encomienda (Valladolid), España.</li>
-              <li><strong className="text-foreground">Teléfono:</strong> <a href="tel:983182117" className="text-primary underline">983 182 117</a>.</li>
+              <li><strong className="text-foreground">Teléfono:</strong> <a href="tel:644869070" className="text-primary underline">644 869 070</a>.</li>
               <li><strong className="text-foreground">Email:</strong> <a href="mailto:arroyobusmaps@gmail.com" className="text-primary underline">arroyobusmaps@gmail.com</a>.</li>
               <li><strong className="text-foreground">Contacto adicional:</strong> formulario disponible en la página de <Link to="/contacto" className="text-primary underline">contacto</Link>.</li>
               <li><strong className="text-foreground">Dominios:</strong> arroyobus.lovable.app y www.arroyobus.net.</li>
