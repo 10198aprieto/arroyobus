@@ -21,6 +21,7 @@ export type Database = {
           id: string
           meta: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -55,6 +56,7 @@ export type Database = {
           so2_ug_m3: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           co_mg_m3?: number | null
@@ -99,17 +101,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -120,20 +123,21 @@ export type Database = {
           created_at: string
           endpoint: string
           id: string
-          notified: Json
+          notified: NonNullable<Json>
           notify_alerts: boolean
           notify_arrivals: boolean
           p256dh: string
           stop_ids: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           arrival_minutes?: number
           auth: string
           created_at?: string
           endpoint: string
           id?: string
-          notified?: Json
+          notified?: NonNullable<Json>
           notify_alerts?: boolean
           notify_arrivals?: boolean
           p256dh: string
@@ -146,7 +150,7 @@ export type Database = {
           created_at?: string
           endpoint?: string
           id?: string
-          notified?: Json
+          notified?: NonNullable<Json>
           notify_alerts?: boolean
           notify_arrivals?: boolean
           p256dh?: string
@@ -171,6 +175,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           cause?: string
@@ -210,6 +215,7 @@ export type Database = {
           id: string
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_id: string
           chat_id: number
@@ -240,6 +246,7 @@ export type Database = {
           id: string
           stop_id: string
         }
+        ComputedFields: never
         Insert: {
           alias?: string | null
           chat_id: number
@@ -261,6 +268,7 @@ export type Database = {
           processed_at: string
           update_id: number
         }
+        ComputedFields: never
         Insert: {
           processed_at?: string
           update_id: number
@@ -283,6 +291,7 @@ export type Database = {
           stop_id: string
           weekdays: number[]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           chat_id: number
@@ -327,6 +336,7 @@ export type Database = {
           stop_id: string
           threshold_minutes: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           chat_id: number
@@ -369,6 +379,7 @@ export type Database = {
           last_seen_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           alerts_opt_in?: boolean
           chat_id: number
