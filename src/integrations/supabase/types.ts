@@ -208,6 +208,25 @@ export type Database = {
         }
         Relationships: []
       }
+      site_visit_stats: {
+        Row: {
+          id: number
+          total: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          total?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          total?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       telegram_alert_notified: {
         Row: {
           alert_id: string
@@ -408,6 +427,10 @@ export type Database = {
       delete_push_subscription: {
         Args: { _endpoint: string }
         Returns: undefined
+      }
+      increment_site_visits: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       upsert_push_subscription: {
         Args: {

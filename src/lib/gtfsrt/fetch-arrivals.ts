@@ -1,3 +1,4 @@
+import { fetchUpstream } from "./upstreams";
 import stopsData from "@/data/stops.json";
 
 export interface ArrivalData {
@@ -32,8 +33,8 @@ export interface VehiclePosition {
   occupancyPercentage?: number;
 }
 
-const UPSTREAM_VP = "https://enzeyiwpoomhlxmcjivn.supabase.co/functions/v1/gtfs-rt?format=json";
-const UPSTREAM_TU = "https://enzeyiwpoomhlxmcjivn.supabase.co/functions/v1/gtfs-rt-trip-updates?format=json";
+const UPSTREAM_VP = "gtfs-rt?format=json";
+const UPSTREAM_TU = "gtfs-rt-trip-updates?format=json";
 
 const STOPS_MAP = new Map<string, { name: string }>(
   (stopsData as Array<{ id: string; name: string }>).map((s) => [String(s.id), { name: s.name }])
@@ -50,10 +51,7 @@ function routeMeta(routeId: string): { shortName: string; color: string; name: s
 
 async function fetchJson(url: string, timeoutMs = 8000): Promise<any | null> {
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    const res = await fetch(url, { headers: { Accept: "application/json" }, signal: controller.signal });
-    clearTimeout(timer);
+    const res = await fetchUpstream(url, { headers: { Accept: "application/json" } }, timeoutMs);
     if (!res.ok) {
       console.error(`[gtfs-rt] ${url} status=${res.status}`);
       return null;

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const UPSTREAM = "https://enzeyiwpoomhlxmcjivn.supabase.co/functions/v1/gtfs-rt";
+import { fetchUpstream } from "@/lib/gtfsrt/upstreams";
+const UPSTREAM = "gtfs-rt";
 
 function toCamel(s: string): string {
   return s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
@@ -31,9 +32,8 @@ export const Route = createFileRoute("/api/gtfs-rt/vehicle-positions")({
         let lastError: unknown = null;
         for (let attempt = 0; attempt < 3; attempt++) {
           try {
-            const upstream = await fetch(target, {
+            const upstream = await fetchUpstream(target, {
               headers: { Accept: format === "json" ? "application/json" : "application/x-protobuf" },
-              signal: AbortSignal.timeout(8000),
             });
             if (!upstream.ok) throw new Error(`upstream status ${upstream.status}`);
             if (format === "json") {

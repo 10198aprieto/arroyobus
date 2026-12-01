@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const UPSTREAM = "https://enzeyiwpoomhlxmcjivn.supabase.co/functions/v1/gtfs-rt-trip-updates";
+import { fetchUpstream } from "@/lib/gtfsrt/upstreams";
+const UPSTREAM = "gtfs-rt-trip-updates";
 
 function toCamel(s: string): string {
   return s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/api/gtfs-rt/trip-updates")({
           const url = new URL(request.url);
           const format = url.searchParams.get("format");
           const target = format === "json" ? `${UPSTREAM}?format=json` : UPSTREAM;
-          const upstream = await fetch(target, {
+          const upstream = await fetchUpstream(target, {
             headers: { Accept: format === "json" ? "application/json" : "application/x-protobuf" },
           });
           if (format === "json") {
