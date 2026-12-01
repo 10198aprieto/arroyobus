@@ -428,6 +428,7 @@ export type Database = {
         Args: { _endpoint: string }
         Returns: undefined
       }
+      get_site_visits: { Args: Record<PropertyKey, never>; Returns: number }
       increment_site_visits: {
         Args: Record<PropertyKey, never>
         Returns: number

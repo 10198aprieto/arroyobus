@@ -98,9 +98,13 @@
     "vite": "^7.3.1"
   },
   "overrides": {
-    "rollup": "^4.0.0"
+    "rollup": "^4.0.0",
+    "cross-spawn": "^7.1.0",
+    "proxy-addr": "^2.0.8"
   },
   "resolutions": {
-    "rollup": "^4.0.0"
+    "rollup": "^4.0.0",
+    "cross-spawn": "^7.1.0",
+    "proxy-addr": "^2.0.8"
   }
 }

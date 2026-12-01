@@ -19,8 +19,8 @@ export default function VisitCounter() {
             return;
           }
         }
-        const { data } = await (supabase as any).from("site_visit_stats").select("total").eq("id", 1).maybeSingle();
-        if (!cancelled && data?.total != null) setTotal(Number(data.total));
+        const { data } = await (supabase as any).rpc("get_site_visits");
+        if (!cancelled && data != null) setTotal(Number(data));
       } catch {}
     };
     run();
