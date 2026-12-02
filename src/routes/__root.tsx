@@ -3,6 +3,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import CookieBanner from "@/components/CookieBanner";
 import PetitionBanner from "@/components/PetitionBanner";
 import MarqueeBanner from "@/components/MarqueeBanner";
+import HolidayBanner from "@/components/HolidayBanner";
 import FeedbackPopup from "@/components/FeedbackPopup";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import { Analytics } from "@vercel/analytics/react";
@@ -128,6 +129,7 @@ function RootComponent() {
   useExternalScripts();
   return (
     <>
+      <HolidayBanner />
       <MarqueeBanner />
       <Outlet />
       <CookieBanner />
