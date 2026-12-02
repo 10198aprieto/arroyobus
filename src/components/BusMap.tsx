@@ -25,7 +25,7 @@ interface FeedResponse {
 
 const ARROYO_CENTER: [number, number] = [41.6167, -4.7836];
 const REFRESH_INTERVAL = 1_000;
-const LIGHT_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+const LIGHT_TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
 const DARK_TILES = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
 
 const isNight = () => {
@@ -233,9 +233,7 @@ export default function BusMap() {
       });
 
       tileRef.current = Leaf.tileLayer(isNight() ? DARK_TILES : LIGHT_TILES, {
-        attribution: isNight()
-          ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO'
-          : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
         maxZoom: 19,
       }).addTo(map);
 
@@ -366,7 +364,7 @@ export default function BusMap() {
 
   return (
     <div
-      className="rounded-2xl overflow-hidden glass transition-shadow"
+      className="rounded-3xl overflow-hidden glass shadow-2xl ring-1 ring-border transition-shadow"
       style={activeMeta ? { boxShadow: `0 12px 40px -18px ${activeMeta.color}` } : undefined}
     >
       <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border">
@@ -411,7 +409,7 @@ export default function BusMap() {
         ))}
       </div>
 
-      <div ref={containerRef} className="h-[440px] w-full" />
+      <div ref={containerRef} className="h-[520px] sm:h-[600px] w-full" />
     </div>
   );
 }

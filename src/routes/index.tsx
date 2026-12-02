@@ -234,6 +234,18 @@ function Index() {
           <LiveStats />
         </section>
 
+        {/* Mapa */}
+        <section id="mapa" aria-labelledby="mapa-title" className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 id="mapa-title" className="flex items-center gap-2 text-2xl font-bold tracking-tight"><span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" /><span className="relative inline-flex h-3 w-3 rounded-full bg-primary" /></span>Mapa en vivo</h2>
+            <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">Tiempo real</span>
+          </div>
+          <NoRealtimeNotice />
+          <Suspense fallback={<div className="border border-border rounded-2xl h-[600px] bg-card animate-pulse" />}>
+            <BusMap />
+          </Suspense>
+        </section>
+
         {/* Panel personal */}
         <Dashboard />
 
@@ -253,18 +265,6 @@ function Index() {
         </div>
 
         <SanAntonioBanner />
-
-        {/* Mapa */}
-        <section id="mapa" aria-labelledby="mapa-title" className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 id="mapa-title" className="text-2xl font-bold tracking-tight">Mapa en vivo</h2>
-            <span className="text-xs text-muted-foreground">Actualización cada 15 s</span>
-          </div>
-          <NoRealtimeNotice />
-          <Suspense fallback={<div className="border border-border rounded-2xl h-[440px] bg-card animate-pulse" />}>
-            <BusMap />
-          </Suspense>
-        </section>
 
         {/* Vapour text hero band */}
         <section
