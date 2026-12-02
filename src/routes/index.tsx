@@ -237,6 +237,8 @@ function Index() {
         {/* Panel personal */}
         <Dashboard />
 
+        <SocialBanners />
+
         <div className="flex flex-wrap items-center gap-3">
           <PresenceBadge />
           <VisitCounter />
@@ -468,8 +470,6 @@ function Index() {
             <Download className="w-3.5 h-3.5" /> Descargar .zip
           </a>
         </section>
-
-        <SocialBanners />
 
         <footer className="pt-8 pb-12 text-center text-xs text-muted-foreground space-y-1 border-t border-border">
           <p>Datos obtenidos de la API pública de ActioSAE · ArroyoBus · Arroyo de la Encomienda</p>
