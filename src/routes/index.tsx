@@ -1,3 +1,4 @@
+import SocialBanners from "@/components/SocialBanners";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bus, MapPin, Clock, ExternalLink, Download, Smartphone, Send, Copy, Check, Activity, Radio, HelpCircle, AlertTriangle, } from "lucide-react";
 import { NoRealtimeNotice } from "@/components/NoRealtimeNotice";
@@ -467,6 +468,8 @@ function Index() {
             <Download className="w-3.5 h-3.5" /> Descargar .zip
           </a>
         </section>
+
+        <SocialBanners />
 
         <footer className="pt-8 pb-12 text-center text-xs text-muted-foreground space-y-1 border-t border-border">
           <p>Datos obtenidos de la API pública de ActioSAE · ArroyoBus · Arroyo de la Encomienda</p>
