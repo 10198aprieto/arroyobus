@@ -25,15 +25,7 @@ interface FeedResponse {
 
 const ARROYO_CENTER: [number, number] = [41.6167, -4.7836];
 const REFRESH_INTERVAL = 1_000;
-const LIGHT_TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-const DARK_TILES = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-
-const isNight = () => {
-  if (typeof document !== "undefined" && document.documentElement.classList.contains("dark")) return true;
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) return true;
-  const h = new Date().getHours();
-  return h >= 21 || h < 7;
-};
+const MAP_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 function busIconHtml(color: string, bearing: number | null, speedKmh: number | null) {
   const rot = bearing == null ? "" : `transform:rotate(${bearing}deg);`;
@@ -232,8 +224,8 @@ export default function BusMap() {
         zoomAnimation: true,
       });
 
-      tileRef.current = Leaf.tileLayer(isNight() ? DARK_TILES : LIGHT_TILES, {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
+      tileRef.current = Leaf.tileLayer(MAP_TILES, {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
         maxZoom: 19,
       }).addTo(map);
 
