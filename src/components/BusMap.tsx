@@ -7,6 +7,8 @@ import { stopSanAntonioStatus } from "@/lib/sanAntonio";
 import { slugForStop } from "@/data/stop-slugs";
 import { trackStopVisit } from "@/lib/favorites";
 import { parseOccupancy, occupancyHtml } from "@/lib/occupancy";
+import { useServerFn } from "@tanstack/react-start";
+import { getBusStreet } from "@/lib/bus-street.functions";
 
 interface VehicleEntity {
   id: string;
@@ -42,6 +44,8 @@ function busIconHtml(color: string, bearing: number | null, speedKmh: number | n
 }
 
 export default function BusMap() {
+  const lookupStreet = useServerFn(getBusStreet);
+  const streetsRef = useRef(new Map<string, { label: string; checkedAt: number }>());
   const mapRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const markersRef = useRef<Map<string, any>>(new Map());
@@ -80,6 +84,24 @@ export default function BusMap() {
   }, []);
 
   const inFlight = useRef(false);
+  const updateStreet = useCallback(async (id: string, marker: any) => {
+    const previous = streetsRef.current.get(id);
+    if (previous && Date.now() - previous.checkedAt < 30_000) return;
+    streetsRef.current.set(id, { label: previous?.label || "Consultando calle…", checkedAt: Date.now() });
+    const position = marker.getLatLng();
+    let label = "No se pudo consultar la calle en OpenStreetMap.";
+    try {
+      const result = await lookupStreet({ data: { lat: position.lat, lon: position.lng } });
+      label = result.street ? `📍 ${result.street} (ubicación aproximada)` : "OpenStreetMap no identifica la calle en esta posición.";
+    } catch {
+      // The live vehicle remains available even if street lookup fails.
+    }
+    if (markersRef.current.get(id) !== marker) return;
+    streetsRef.current.set(id, { label, checkedAt: Date.now() });
+    const element = marker.getPopup()?.getElement()?.querySelector('[data-bus-street]');
+    if (element) element.textContent = label;
+  }, [lookupStreet]);
+
   const fetchVehicles = useCallback(async () => {
     if (inFlight.current) return;
     inFlight.current = true;
@@ -118,6 +140,7 @@ export default function BusMap() {
           <div style="font-family:system-ui;font-size:13px;line-height:1.5;min-width:170px">
             <div style="display:inline-block;background:${color};color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:10px;margin-bottom:4px">${route}</div>
             <div><strong>🚍 ${label}</strong></div>
+            <div data-bus-street style="margin:6px 0;max-width:240px">${esc(streetsRef.current.get(id)?.label || "Consultando calle…")}</div>
             <div>Velocidad: ${speed}</div>
             ${occupancyHtml(parseOccupancy((e.vehicle as any)?.occupancyStatus, (e.vehicle as any)?.occupancyPercentage))}
             <a href="/api/buses/${encodeURIComponent(label)}" style="display:inline-block;margin-top:6px;font-size:11px;color:#1d4ed8;font-weight:600">Datos del bus →</a>
@@ -128,6 +151,7 @@ export default function BusMap() {
         if (existing) {
           animateMarker(id, existing, latlng);
           existing.setPopupContent(popupContent);
+          if (existing.isPopupOpen()) void updateStreet(id, existing);
           // Solo recreamos el icono si cambia algo visible (evita parpadeo al refrescar cada segundo)
           if (iconKeysRef.current.get(id) !== iconKey) {
             iconKeysRef.current.set(id, iconKey);
@@ -144,6 +168,7 @@ export default function BusMap() {
             .bindPopup(popupContent)
             .addTo(map);
           markersRef.current.set(id, marker);
+          marker.on("popupopen", () => { void updateStreet(id, marker); });
         }
       }
 
@@ -166,7 +191,7 @@ export default function BusMap() {
       inFlight.current = false;
       setLoading(false);
     }
-  }, [animateMarker]);
+  }, [animateMarker, updateStreet]);
 
   const locateUser = useCallback(() => {
     const map = mapRef.current;
