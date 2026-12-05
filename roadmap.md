@@ -1,7 +1,7 @@
-# Mejoras de notificaciones push
-- [x] Activación con guardado confirmado y errores recuperables.
-- [x] Preferencias de avisos y llegadas con paradas independientes de favoritos.
-- [x] Prueba local y apertura segura de las notificaciones.
-- [x] Reintentos de entregas fallidas: pruebas automatizadas y pantalla móvil comprobadas.
+# Mejoras de /admin
+- [x] Reorganizar el panel en avisos, mensajes rápidos, ajustes y servicios.
+- [x] Añadir vista previa y confirmación para publicar o desactivar avisos.
+- [x] Mejorar búsquedas, estados, fechas, errores y guardado explícito de ajustes.
+- [x] Comprobar el panel con sesión real en ordenador y móvil sin difundir avisos de prueba.
 
-La entrega remota completa requiere una prueba en un dispositivo compatible; Chromium de pruebas no permite crear una suscripción push real.
+Comprobados: acceso, sesión tras recarga, cierre de sesión, vista previa, cancelación, persistencia entre pestañas, fechas y ausencia de desbordamiento. No se han publicado avisos ni modificado ajustes reales.

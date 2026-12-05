@@ -10,3 +10,5 @@
 
 - Push notification preferences are device-local and explicitly synchronized through the existing subscription RPC; migrate favorites only on first use so notification stop edits never change favorites. Keep the dedicated messaging worker separate from any offline worker.
 - Record an arrival notification as delivered only after the push provider accepts it, so transient delivery failures remain retryable.
+
+- Keep admin presentation in focused panels under `src/components/admin`, with browser-safe status and validation helpers in `src/lib/admin/presentation.ts`; retain existing server authorization and mutation functions so presentation changes do not alter permissions or delivery rules.
