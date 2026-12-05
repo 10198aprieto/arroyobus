@@ -363,3 +363,53 @@
 @media (prefers-reduced-motion: reduce) {
   .wr-root *, .wr-root *::before, .wr-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; }
 }
+
+/* Festive palette stays separate from transport status colours. */
+:root {
+  --holiday-bg: oklch(0.55 0.185 27);
+  --holiday-fg: oklch(0.99 0 0);
+  --holiday-highlight: oklch(0.91 0.14 95);
+  --holiday-road: oklch(0.22 0 0);
+  --holiday-line: oklch(0.99 0 0 / 0.55);
+}
+.dark { --holiday-bg: oklch(0.43 0.145 27); }
+.holiday-banner { position: relative; overflow: hidden; background: var(--holiday-bg); color: var(--holiday-fg); }
+.holiday-inner { position: relative; display: flex; align-items: center; gap: 24px; max-width: 1024px; margin: auto; padding: 22px 56px 28px 24px; }
+.holiday-tree { flex: none; font-size: 56px; line-height: 1; transform-origin: bottom; animation: holiday-sway 4s ease-in-out infinite; }
+.holiday-copy { min-width: 0; flex: 1; }
+.holiday-eyebrow { font-size: 10px; font-weight: 700; line-height: 1.5; letter-spacing: 0; }
+.holiday-title { font-family: "Outfit", "Figtree", sans-serif; font-size: 36px; font-weight: 900; line-height: 1.15; margin: 3px 0 7px; letter-spacing: 0; }
+.holiday-title > span { display: inline-block; animation: holiday-spark 3s ease-in-out infinite; }
+.holiday-message { font-size: 13px; line-height: 1.6; text-wrap: pretty; }
+.holiday-year { flex: none; text-align: center; display: grid; gap: 3px; color: var(--holiday-highlight); transform: rotate(-5deg); }
+.holiday-year > span { font-size: 10px; font-weight: 700; }
+.holiday-year strong { font-family: "Outfit", sans-serif; font-size: 46px; line-height: 1; font-weight: 900; }
+.holiday-pause { position: absolute; right: 8px; top: 8px; color: var(--holiday-fg); }
+.holiday-pause:hover { background: var(--holiday-road); color: var(--holiday-fg); }
+.holiday-pause:focus-visible { outline: 2px solid var(--holiday-highlight); outline-offset: 2px; }
+.holiday-road { position: relative; height: 15px; background: var(--holiday-road); }
+.holiday-road::after { content: ""; position: absolute; top: 7px; left: 0; width: 100%; border-top: 1px dashed var(--holiday-line); }
+.holiday-bus { position: absolute; z-index: 1; bottom: 1px; left: 0; font-size: 26px; line-height: 1; animation: holiday-drive 18s linear infinite; }
+.holiday-bus > span { font-size: 16px; }
+.holiday-banner[data-paused="true"] * { animation-play-state: paused; }
+@keyframes holiday-drive { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes holiday-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes holiday-spark { 0%,100% { transform: scale(1); } 50% { transform: scale(1.13) rotate(8deg); } }
+@media (max-width: 640px) {
+  .holiday-inner { padding: 19px 42px 23px 16px; gap: 12px; }
+  .holiday-tree { font-size: 38px; }
+  .holiday-title { font-size: 28px; }
+  .holiday-eyebrow { font-size: 9px; }
+  .holiday-message { font-size: 12px; }
+  .holiday-message-end { display: block; }
+  .holiday-year { display: none; }
+}
+@media (max-width: 359px) {
+  .holiday-tree { display: none; }
+  .holiday-title { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-banner * { animation: none; }
+  .holiday-bus { left: 24px; }
+  .holiday-pause { display: none; }
+}

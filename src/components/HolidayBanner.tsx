@@ -1,41 +1,33 @@
 import { useEffect, useState } from "react";
-
-// Visible hasta el 10 de enero de 2027 (hora de Madrid).
-const END = new Date("2027-01-10T00:00:00+01:00").getTime();
-const EMOJIS = ["🎄", "✨", "🎁", "❄️", "⭐", "🎉", "🚌", "☃️"];
+import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { isHolidayVisible } from "@/lib/holiday";
 
 export default function HolidayBanner() {
   const [show, setShow] = useState(false);
-  useEffect(() => setShow(Date.now() < END), []);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const update = () => setShow(isHolidayVisible(Date.now()));
+    update();
+    const timer = window.setInterval(update, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
   if (!show) return null;
   return (
-    <div
-      role="status"
-      className="holiday-banner relative overflow-hidden bg-linear-to-r from-red-700 via-emerald-700 to-red-700 text-white"
-    >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        {EMOJIS.concat(EMOJIS).map((e, i) => (
-          <span
-            key={i}
-            className="holiday-flake absolute -top-4 text-sm"
-            style={{ left: `${(i * 6.3) % 100}%`, animationDelay: `${(i * 0.7) % 6}s` }}
-          >
-            {e}
-          </span>
-        ))}
+    <section aria-label="Felicitación de fiestas de ArroyoBus" className="holiday-banner" data-paused={paused}>
+      <div className="holiday-inner">
+        <div aria-hidden="true" className="holiday-tree">🎄</div>
+        <div className="holiday-copy">
+          <p className="holiday-eyebrow">ARROYOBUS · CONTIGO EN CADA PARADA</p>
+          <p className="holiday-title">¡Felices fiestas! <span aria-hidden="true">✨</span></p>
+          <p className="holiday-message">Que el 2027 te lleve a cosas bonitas. <span className="holiday-message-end">Nos vemos en la próxima parada. ❤️</span></p>
+        </div>
+        <div aria-hidden="true" className="holiday-year"><span>PRÓXIMA PARADA</span><strong>2027</strong><span>🎁 &nbsp; ⭐ &nbsp; ❄️</span></div>
+        <Button variant="ghost" size="icon" className="holiday-pause" onClick={() => setPaused(!paused)} aria-label={paused ? "Reanudar animación festiva" : "Pausar animación festiva"} title={paused ? "Reanudar animación" : "Pausar animación"}>
+          {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+        </Button>
       </div>
-      <p className="relative mx-auto flex max-w-5xl items-center justify-center gap-2 px-4 py-2 text-center text-sm font-semibold">
-        <span aria-hidden className="holiday-bounce inline-block">🎅</span>
-        ¡ArroyoBus te desea Felices Fiestas y un Feliz Año 2027! 🎄✨
-        <span aria-hidden className="holiday-bounce inline-block" style={{ animationDelay: ".4s" }}>🎁</span>
-      </p>
-      <style>{`
-        .holiday-flake{animation:holiday-fall 6s linear infinite;opacity:.8}
-        @keyframes holiday-fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(70px) rotate(360deg)}}
-        .holiday-bounce{animation:holiday-bounce 1.2s ease-in-out infinite}
-        @keyframes holiday-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-        @media (prefers-reduced-motion: reduce){.holiday-flake,.holiday-bounce{animation:none}.holiday-flake{display:none}}
-      `}</style>
-    </div>
+      <div aria-hidden="true" className="holiday-road"><span className="holiday-bus">🚌<span>✨</span></span></div>
+    </section>
   );
 }
