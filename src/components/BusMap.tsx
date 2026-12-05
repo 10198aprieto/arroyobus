@@ -1,3 +1,4 @@
+import { trackWrappedOnce } from "@/lib/wrapped/track";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { RefreshCw, Crosshair } from "lucide-react";
 import stops from "@/data/stops.json";
@@ -413,7 +414,7 @@ export default function BusMap() {
         {ROUTES.map((r) => (
           <button
             key={r.id}
-            onClick={() => setActiveLine((cur) => (cur === r.id ? null : r.id))}
+            onClick={() => { trackWrappedOnce("line", r.id); setActiveLine((cur) => (cur === r.id ? null : r.id)); }}
             className="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all hover:scale-[1.04]"
             style={
               activeLine === r.id

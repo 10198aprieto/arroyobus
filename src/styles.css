@@ -328,3 +328,38 @@
 @media (prefers-reduced-motion: reduce) {
   .ab-bus, .ab-user { animation: none; }
 }
+
+/* ===== ArroyoBus Wrapped 2026 ===== */
+@theme {
+  --color-wr-acid: #d8ff38;
+  --color-wr-ink: #111111;
+  --color-wr-paper: #ffffff;
+  --color-wr-violet: #7b2ff7;
+  --color-wr-pink: #ff3ea5;
+  --color-wr-orange: #ff6b1a;
+  --color-wr-blue: #2f6bff;
+  --font-wr: "Anton", "Outfit", "Impact", sans-serif;
+}
+@keyframes wr-rise { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes wr-pop { 0% { opacity: 0; transform: scale(.4) rotate(-8deg); } 70% { transform: scale(1.08) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes wr-spin { to { transform: rotate(360deg); } }
+@keyframes wr-drive { 0% { transform: translateX(-10%); } 100% { transform: translateX(140%) ; } }
+@keyframes wr-bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+@keyframes wr-run { 0%,100% { transform: translateX(0) skewX(-6deg); } 50% { transform: translateX(14px) skewX(6deg); } }
+@keyframes wr-marquee { to { transform: translateX(-50%); } }
+@keyframes wr-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wr-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@utility wr-rise { animation: wr-rise .7s cubic-bezier(.2,.9,.2,1) both; }
+@utility wr-pop { animation: wr-pop .8s cubic-bezier(.2,.9,.2,1.2) both; }
+@utility wr-spin { animation: wr-spin 18s linear infinite; }
+@utility wr-drive { animation: wr-drive 4.5s cubic-bezier(.5,0,.8,.4) .6s both; }
+@utility wr-bob { animation: wr-bob 2.4s ease-in-out infinite; }
+@utility wr-run { animation: wr-run .35s ease-in-out infinite; }
+@utility wr-marquee { animation: wr-marquee 14s linear infinite; }
+@utility wr-grow { animation: wr-grow 1s cubic-bezier(.2,.9,.2,1) both; transform-origin: bottom; }
+@utility wr-draw { stroke-dasharray: 1; animation: wr-draw 2.4s ease-out .3s both; }
+@utility wr-fill { animation: wr-fill 5s linear both; transform-origin: left; }
+@media (prefers-reduced-motion: reduce) {
+  .wr-root *, .wr-root *::before, .wr-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; }
+}

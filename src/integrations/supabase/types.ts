@@ -419,6 +419,28 @@ export type Database = {
         }
         Relationships: []
       }
+      wrapped_counts: {
+        Row: {
+          day: string
+          key: string
+          kind: string
+          n: number
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          key: string
+          kind: string
+          n?: number
+        }
+        Update: {
+          day?: string
+          key?: string
+          kind?: string
+          n?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -429,9 +451,23 @@ export type Database = {
         Returns: undefined
       }
       get_site_visits: { Args: Record<PropertyKey, never>; Returns: number }
+      get_wrapped_stats: {
+        Args: { _from: string; _to: string }
+        Returns: {
+          first_day: string
+          key: string
+          kind: string
+          last_day: string
+          total: number
+        }[]
+      }
       increment_site_visits: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      track_wrapped_event: {
+        Args: { _key: string; _kind: string }
+        Returns: undefined
       }
       upsert_push_subscription: {
         Args: {

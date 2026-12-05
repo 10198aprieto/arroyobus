@@ -15,6 +15,13 @@
       "when": 1796128978951,
       "tag": "0001_site_visit_counter_rpc_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796452877553,
+      "tag": "0002_wrapped_counts",
+      "breakpoints": true
     }
   ]
 }

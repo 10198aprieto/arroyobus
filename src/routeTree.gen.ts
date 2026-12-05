@@ -23,6 +23,7 @@ import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaPrivacidadRouteImport } from './routes/politica-privacidad'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WatchRouteImport } from './routes/watch'
+import { Route as Wrapped2026RouteImport } from './routes/wrapped-2026'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AvisosSanAntonioRouteImport } from './routes/avisos.san-antonio'
@@ -111,6 +112,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const WatchRoute = WatchRouteImport.update({
   id: '/watch',
   path: '/watch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Wrapped2026Route = Wrapped2026RouteImport.update({
+  id: '/wrapped-2026',
+  path: '/wrapped-2026',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93ListToolsRoute =
@@ -232,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/watch': typeof WatchRoute
+  '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/watch': typeof WatchRoute
+  '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/watch': typeof WatchRoute
+  '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
@@ -340,6 +349,7 @@ export interface FileRouteTypes {
     | '/politica-privacidad'
     | '/sitemap.xml'
     | '/watch'
+    | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/politica-privacidad'
     | '/sitemap.xml'
     | '/watch'
+    | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/politica-privacidad'
     | '/sitemap.xml'
     | '/watch'
+    | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
@@ -446,6 +458,7 @@ export interface RootRouteChildren {
   PoliticaPrivacidadRoute: typeof PoliticaPrivacidadRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WatchRoute: typeof WatchRoute
+  Wrapped2026Route: typeof Wrapped2026Route
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ParadaSlugRoute: typeof ParadaSlugRoute
@@ -564,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/watch'
       fullPath: '/watch'
       preLoaderRoute: typeof WatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wrapped-2026': {
+      id: '/wrapped-2026'
+      path: '/wrapped-2026'
+      fullPath: '/wrapped-2026'
+      preLoaderRoute: typeof Wrapped2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -728,6 +748,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticaPrivacidadRoute: PoliticaPrivacidadRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WatchRoute: WatchRoute,
+  Wrapped2026Route: Wrapped2026Route,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,

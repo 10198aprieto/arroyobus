@@ -1,3 +1,4 @@
+import { trackWrappedOnce } from "@/lib/wrapped/track";
 import { NoRealtimeNotice } from "@/components/NoRealtimeNotice";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -291,6 +292,7 @@ function StopDetail({ stop, onBack, userPos }: { stop: Stop; onBack: () => void;
   const [now, setNow] = useState(() => Date.now());
   const inflight = useRef<AbortController | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
+  useEffect(() => { trackWrappedOnce("stop", stop.id); }, [stop.id]);
 
   const load = useCallback(async () => {
     inflight.current?.abort();
