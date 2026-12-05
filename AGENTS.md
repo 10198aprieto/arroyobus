@@ -4,3 +4,6 @@
 - Resolve bus street names through a public server function only when a vehicle popup is open; cache and serialize Nominatim lookups to respect provider usage limits without delaying GPS refreshes.
 
 - Pin the TanStack Start, React Router, router-core, and router-plugin dependencies to exact mutually compatible versions and synchronize both Bun and npm lockfiles after dependency changes; Vercel installs with npm and newer Start releases can require a different Vite major.- GTFS-RT upstreams live in src/lib/gtfsrt/upstreams.ts, tried in order (primary, then user-owned backup project); add new feed callers through fetchUpstream so fallback stays uniform.
+
+- Wrapped 2026 stats = fixed Lovable-analytics baseline (1 Jan–4 Dec 2026) in src/lib/wrapped/stats.ts plus anonymous per-session counters in wrapped_counts from 5 Dec only, so the two never overlap; counters record only on the published hosts.
+- Wrapped songs are Lovable Assets pointers in src/assets/wrapped/, discovered via import.meta.glob; add a song by uploading another pointer there.

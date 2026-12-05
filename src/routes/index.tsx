@@ -1,3 +1,4 @@
+import WrappedPromo from "@/components/wrapped/WrappedPromo";
 import SocialBanners from "@/components/SocialBanners";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bus, MapPin, Clock, ExternalLink, Download, Smartphone, Send, Copy, Check, Activity, Radio, HelpCircle, AlertTriangle, } from "lucide-react";
@@ -245,6 +246,8 @@ function Index() {
             <BusMap />
           </Suspense>
         </section>
+
+        <WrappedPromo />
 
         {/* Panel personal */}
         <Dashboard />

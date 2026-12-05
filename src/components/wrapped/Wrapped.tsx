@@ -12,7 +12,7 @@ const SONGS = Object.values(songModules).map((m) => m.default.url);
 
 interface Stop { id: string; name: string; desc: string; lat: number; lon: number }
 const stops = stopsData as Stop[];
-const shapes = shapesData as Record<string, [number, number][]>;
+const shapes = shapesData as unknown as Record<string, [number, number][]>;
 const STORY_MS = 7500;
 const TOTAL = 12;
 
@@ -206,7 +206,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           ["DIC", "Mapa renovado", "Calles al tocar un bus y versión reloj"],
         ];
         return { bg: "bg-wr-ink text-wr-paper", node: (
-          <div className="flex h-full flex-col p-[7cqw] pt-[14cqw]">
+          <div className="flex h-full flex-col p-[7cqw] pt-[20cqw]">
             <p className="wr-rise text-[4.5cqw] font-bold uppercase tracking-widest text-wr-acid">La evolución</p>
             <Big className="wr-rise text-[13cqw] [animation-delay:.1s]"><span className="text-wr-acid">473</span> cambios<br />publicados</Big>
             <ol className="mt-[5cqw] space-y-[2.6cqw]">
@@ -221,7 +221,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           </div>) };
       }
       case 2: return { bg: "bg-wr-pink text-wr-ink", node: (
-        <div className="flex h-full flex-col p-[7cqw] pt-[14cqw]">
+        <div className="flex h-full flex-col p-[7cqw] pt-[20cqw]">
           <Big className="wr-rise text-[14cqw]">Tenemos una favorita</Big>
           {pending ? <Unavailable text="Calculando…" /> : stop && stats?.topStop ? (<>
             <div className="wr-pop mt-[4cqw] -rotate-2 bg-wr-acid p-[4cqw] [animation-delay:.3s]">
@@ -234,7 +234,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           </>) : <Unavailable text="Todavía no tenemos datos suficientes de consultas de paradas. ¡El año que viene habrá ganadora!" />}
         </div>) };
       case 3: return { bg: "bg-wr-violet text-wr-paper", node: (
-        <div className="flex h-full flex-col p-[7cqw] pt-[14cqw]">
+        <div className="flex h-full flex-col p-[7cqw] pt-[20cqw]">
           <Big className="wr-rise text-[11cqw]">Esta línea se ha llevado todo el protagonismo</Big>
           {pending ? <Unavailable text="Calculando…" /> : line && stats?.topLine ? (<>
             <p className="wr-pop mt-[5cqw] inline-block self-start rounded-full px-[5cqw] py-[2cqw] font-wr text-[11cqw] uppercase" style={{ backgroundColor: line.color }}>{line.name}</p>
@@ -259,7 +259,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
         const p = stats?.devicePct ?? {};
         const bars: [string, string, string][] = [["mobile", "Móvil", "bg-wr-acid"], ["desktop", "Ordenador", "bg-wr-pink"], ["tablet", "Tablet", "bg-wr-blue"]];
         return { bg: "bg-wr-ink text-wr-paper", node: (
-          <div className="flex h-full flex-col p-[7cqw] pt-[14cqw]">
+          <div className="flex h-full flex-col p-[7cqw] pt-[20cqw]">
             <Big className="wr-rise text-[14cqw]">No te separas del móvil</Big>
             {pending ? <Unavailable text="Calculando…" /> : (<>
               <p className="wr-pop font-wr text-[34cqw] leading-none text-wr-acid [animation-delay:.2s]"><CountUp to={p["mobile"] ?? 0} reduced={reduced} />%</p>
@@ -277,7 +277,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           </div>) };
       }
       case 6: return { bg: "bg-wr-orange text-wr-ink", node: (
-        <div className="flex h-full flex-col p-[7cqw] pt-[14cqw]">
+        <div className="flex h-full flex-col p-[7cqw] pt-[20cqw]">
           <Big className="wr-rise text-[12cqw]">Aquí es donde más tiempo pasáis</Big>
           {pending ? <Unavailable text="Calculando…" /> : sectionName && stats?.topSection ? (<>
             <div className="wr-pop mt-[6cqw] rotate-2 bg-wr-ink p-[5cqw] text-wr-acid [animation-delay:.25s]">
@@ -290,7 +290,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           </>) : <Unavailable text="Aún no hay datos de secciones." />}
         </div>) };
       case 7: return { bg: "bg-wr-blue text-wr-paper", node: (
-        <div className="relative flex h-full flex-col overflow-hidden p-[7cqw] pt-[14cqw]">
+        <div className="relative flex h-full flex-col overflow-hidden p-[7cqw] pt-[20cqw]">
           <Big className="wr-rise text-[13cqw]">Tu relación con el bus es complicada</Big>
           <p className="wr-rise mt-[5cqw] text-[6.5cqw] font-bold [animation-delay:.4s]">Tú lo esperas.<br />Él no siempre aparece.</p>
           <div aria-hidden className="absolute bottom-[22cqw] left-0 w-full text-[26cqw]"><span className="wr-drive inline-block -scale-x-100">🚌</span></div>
@@ -307,7 +307,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           <p className="mt-[3cqw] text-[3cqw] opacity-60">Cifra inventada, solo para reír. No es un dato real.</p>
         </div>) };
       case 9: return { bg: "bg-wr-ink text-wr-paper", node: (
-        <div className="relative flex h-full flex-col items-center overflow-hidden p-[7cqw] pt-[14cqw] text-center">
+        <div className="relative flex h-full flex-col items-center overflow-hidden p-[7cqw] pt-[20cqw] text-center">
           <div aria-hidden className="absolute inset-x-0 bottom-[10cqw] text-[40cqw] opacity-15">🚌</div>
           <Big className="wr-rise text-[12cqw] text-wr-acid">Premio al mejor atleta del año</Big>
           <div aria-hidden className="wr-pop my-[6cqw] text-[40cqw] leading-none [animation-delay:.3s]"><span className="inline-block wr-bob">🏅</span></div>
@@ -322,7 +322,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
           <p className="wr-rise relative mt-[5cqw] text-[5.2cqw] font-bold leading-snug [animation-delay:.4s]">Cada visita, cada consulta y cada persona que utiliza ArroyoBus ayuda a que el transporte público de Arroyo de la Encomienda esté un poquito más conectado.</p>
         </div>) };
       default: return { bg: "bg-wr-acid text-wr-ink", node: (
-        <div className="flex h-full flex-col p-[6cqw] pt-[12cqw]">
+        <div className="flex h-full flex-col p-[6cqw] pt-[19cqw]">
           <Big className="wr-rise text-[11cqw]">Gracias por viajar con nosotros</Big>
           <p className="wr-rise text-[4cqw] font-semibold [animation-delay:.2s]">Esto ha sido ArroyoBus Wrapped 2026. Nos vemos en la próxima parada.</p>
           <div className="wr-pop relative mt-[4cqw] flex-1 overflow-hidden rounded-[4cqw] bg-wr-ink p-[5cqw] text-wr-paper [animation-delay:.35s]">
@@ -353,7 +353,7 @@ export default function Wrapped({ stats, loading }: { stats: WrappedStats | null
   };
 
   return (
-    <div className="wr-root fixed inset-0 z-[200] grid touch-none select-none place-items-center overscroll-none bg-wr-ink" role="dialog" aria-modal="true" aria-label="ArroyoBus Wrapped 2026">
+    <div className="wr-root fixed inset-0 z-[995] grid touch-none select-none place-items-center overscroll-none bg-wr-ink" role="dialog" aria-modal="true" aria-label="ArroyoBus Wrapped 2026">
       <div className="@container relative aspect-[9/16] h-[100dvh] max-w-[100vw] overflow-hidden sm:h-[min(94dvh,920px)] sm:rounded-[28px] sm:shadow-[0_30px_80px_-20px_rgba(216,255,56,.35)]">
         <div
           key={`${idx}-${run}`}

@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { computeWrapped, LIVE_FROM, YEAR_END, type LiveRow } from "@/lib/wrapped/stats";
+import { computeWrapped, LIVE_FROM, YEAR_END, type LiveRow, type WrappedStats } from "@/lib/wrapped/stats";
 
 const Wrapped = lazy(() => import("@/components/wrapped/Wrapped"));
 
@@ -30,18 +29,22 @@ function madridToday() {
 }
 
 function WrappedPage() {
-  const q = useQuery({
-    queryKey: ["wrapped-2026"],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_wrapped_stats", { _from: LIVE_FROM, _to: YEAR_END });
-      const rows: LiveRow[] = error || !data ? [] : (data as LiveRow[]);
-      return computeWrapped(rows, madridToday());
-    },
-    staleTime: 60_000,
-  });
+  const [stats, setStats] = useState<WrappedStats | null>(null);
+  useEffect(() => {
+    let off = false;
+    void (async () => {
+      let rows: LiveRow[] = [];
+      try {
+        const { data, error } = await supabase.rpc("get_wrapped_stats", { _from: LIVE_FROM, _to: YEAR_END });
+        if (!error && data) rows = data as LiveRow[];
+      } catch { /* sin datos en vivo: se usa el histórico */ }
+      if (!off) setStats(computeWrapped(rows, madridToday()));
+    })();
+    return () => { off = true; };
+  }, []);
   return (
     <Suspense fallback={<div className="fixed inset-0 bg-wr-ink" />}>
-      <Wrapped stats={q.data ?? null} loading={q.isPending} />
+      <Wrapped stats={stats} loading={!stats} />
     </Suspense>
   );
 }

@@ -59,6 +59,7 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/q96k7LEcw9b6oVavZiCePAkLYvu1/social-images/social-1779626093161-Sigue_en_tiempo_real_los_autobuses_de_Arroyo_de_Encomnienda_Llegadas,_positiones_GPS_y_tu_tarjeta_Buscyl_en_la_bosbilio._(1).webp" },
     ],
     links: [
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anton&display=swap" },
       { rel: "icon", type: "image/png", href: "/favicon-96x96.png", sizes: "96x96" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "shortcut icon", href: "/favicon.ico" },
