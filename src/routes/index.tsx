@@ -27,6 +27,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://arroyobus.lovable.app/" },
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "ArroyoBus — Autobuses de Arroyo en tiempo real" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:description", content: "Mapa en vivo, próximas llegadas por parada, avisos del servicio y feed GTFS-RT abierto." },
     ],
     links: [{ rel: "canonical", href: "https://arroyobus.lovable.app/" }],

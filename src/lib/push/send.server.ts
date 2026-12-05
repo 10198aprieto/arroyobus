@@ -1,5 +1,6 @@
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { VAPID_PUBLIC_KEY } from "./config";
+import { arrivalIsDue, deliverArrivalOnce } from "./preferences";
 
 export interface PushNote { title: string; body: string; url?: string; tag?: string }
 
@@ -22,7 +23,7 @@ async function pushOne(sb: any, s: SubRow, note: PushNote): Promise<boolean> {
       { endpoint: s.endpoint, expirationTime: null, keys: { p256dh: s.p256dh, auth: s.auth } },
       { subject: "mailto:info@arroyobus.net", publicKey: VAPID_PUBLIC_KEY, privateKey: priv },
     );
-    const res = await fetch(s.endpoint, payload as any);
+    const res = await fetch(s.endpoint, { ...payload, signal: AbortSignal.timeout(10000) } as RequestInit);
     if (res.status === 404 || res.status === 410) {
       await sb.from("push_subscriptions").delete().eq("id", s.id);
       return false;
@@ -66,23 +67,23 @@ export async function runArrivalPushTick(): Promise<{ sent: number }> {
     let sent = 0;
     for (const s of rows) {
       const notified: Record<string, number> = { ...(s.notified || {}) };
-      for (const k of Object.keys(notified)) if (notified[k] < now - 7200) delete notified[k];
+      for (const k of Object.keys(notified)) {
+        const timestamp = notified[k];
+        if (timestamp !== undefined && timestamp < now - 7200) delete notified[k];
+      }
       let changed = false;
       for (const a of arrivals) {
         if (!s.stop_ids.includes(String(a.stopId))) continue;
-        const min = Math.round((a.estimatedArrival - now) / 60);
-        if (min < 0 || min > (s.arrival_minutes || 5)) continue;
+        if (!arrivalIsDue(a, now, s.arrival_minutes || 5)) continue;
+        const min = Math.ceil((a.estimatedArrival - now) / 60);
         const key = `${a.tripId}|${a.stopId}`;
-        if (notified[key]) continue;
-        notified[key] = now;
-        changed = true;
-        const ok = await pushOne(sb, s, {
+        const ok = await deliverArrivalOnce(notified, key, now, () => pushOne(sb, s, {
           title: `🚍 ${a.routeName || a.routeId} llega en ${min <= 0 ? "menos de 1" : min} min`,
           body: `${a.stopName}${a.tripHeadsign ? ` · hacia ${a.tripHeadsign}` : ""}`,
-          url: "/",
+          url: `/app?parada=${encodeURIComponent(a.stopId)}`,
           tag: key,
-        });
-        if (ok) sent++;
+        }));
+        if (ok) { sent++; changed = true; }
       }
       if (changed) await sb.from("push_subscriptions").update({ notified }).eq("id", s.id);
     }

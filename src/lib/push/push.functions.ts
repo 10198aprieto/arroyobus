@@ -30,6 +30,7 @@ export const deletePushSubscription = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ endpoint: z.string().url().max(1000) }).parse(d))
   .handler(async ({ data }) => {
     const sb = await publicClient();
-    await sb.rpc("delete_push_subscription", { _endpoint: data.endpoint });
+    const { error } = await sb.rpc("delete_push_subscription", { _endpoint: data.endpoint });
+    if (error) return { ok: false as const, error: error.message };
     return { ok: true as const };
   });
