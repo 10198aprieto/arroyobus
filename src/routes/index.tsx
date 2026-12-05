@@ -1,7 +1,8 @@
 import WrappedPromo from "@/components/wrapped/WrappedPromo";
 import SocialBanners from "@/components/SocialBanners";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bus, MapPin, Clock, ExternalLink, Download, Smartphone, Send, Copy, Check, Activity, Radio, HelpCircle, AlertTriangle, } from "lucide-react";
+import { Bus, MapPin, Clock, ExternalLink, Download, Smartphone, Send, Copy, Check, Activity, Radio, HelpCircle, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { NoRealtimeNotice } from "@/components/NoRealtimeNotice";
 import { lazy, Suspense, useEffect, useState } from "react";
 
@@ -147,6 +148,13 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <nav aria-label="Administración" className="border-b border-border bg-background">
+        <div className="mx-auto flex max-w-5xl justify-end px-4 py-2 sm:px-6">
+          <Button asChild variant="ghost" className="min-h-11">
+            <Link to="/admin"><ShieldCheck aria-hidden="true" />Administración</Link>
+          </Button>
+        </div>
+      </nav>
       {/* HERO con gradient */}
       <header className="relative overflow-hidden border-b border-border">
         <div
