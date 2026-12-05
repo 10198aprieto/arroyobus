@@ -1,7 +1,7 @@
 import WrappedPromo from "@/components/wrapped/WrappedPromo";
 import SocialBanners from "@/components/SocialBanners";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bus, MapPin, Clock, ExternalLink, Download, Smartphone, Send, Copy, Check, Activity, Radio, HelpCircle, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Bus, MapPin, ExternalLink, Smartphone, Send, Mail, Code2, Activity, Radio, HelpCircle, AlertTriangle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NoRealtimeNotice } from "@/components/NoRealtimeNotice";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -60,23 +60,6 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-function CopyButton({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      onClick={() => {
-        navigator.clipboard.writeText(window.location.origin + value);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1500);
-      }}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-border hover:bg-accent transition-all"
-      aria-label="Copiar URL"
-    >
-      {copied ? <><Check className="w-3 h-3" /> Copiado</> : <><Copy className="w-3 h-3" /> Copiar</>}
-    </button>
-  );
-}
-
 function LiveStats() {
   const [vehicles, setVehicles] = useState<number | null>(null);
   const [pulse, setPulse] = useState(false);
@@ -129,29 +112,19 @@ function LiveStats() {
 
 function Index() {
   const isIOS = useIsIOS();
-  const endpoints = [
-    {
-      title: "Trip Updates",
-      description: "Estimaciones de llegada en tiempo real para cada parada y viaje activo.",
-      pb: "/api/gtfs-rt/trip-updates",
-      json: "/api/gtfs-rt/trip-updates?format=json",
-      icon: Clock,
-    },
-    {
-      title: "Vehicle Positions",
-      description: "Posiciones GPS en tiempo real de los autobuses activos.",
-      pb: "/api/gtfs-rt/vehicle-positions",
-      json: "/api/gtfs-rt/vehicle-positions?format=json",
-      icon: MapPin,
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <nav aria-label="Administración" className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-5xl justify-end px-4 py-2 sm:px-6">
+      <nav aria-label="Accesos de ArroyoBus" className="border-b border-border bg-background">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-1 px-2 py-2 sm:px-6">
+          <Button asChild variant="ghost" className="min-h-11">
+            <a href="https://api.arroyobus.net" target="_blank" rel="noopener noreferrer"><Code2 aria-hidden="true" />API</a>
+          </Button>
           <Button asChild variant="ghost" className="min-h-11">
             <Link to="/admin"><ShieldCheck aria-hidden="true" />Administración</Link>
+          </Button>
+          <Button asChild variant="ghost" className="min-h-11">
+            <a href="https://webmail.arroyobus.net" target="_blank" rel="noopener noreferrer"><Mail aria-hidden="true" />Webmail</a>
           </Button>
         </div>
       </nav>
@@ -409,77 +382,6 @@ function Index() {
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
           >
             Abrir ayuda <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </section>
-
-        {/* Endpoints GTFS-RT */}
-        <section aria-labelledby="api-title" className="space-y-4">
-          <div>
-            <h2 id="api-title" className="text-2xl font-bold tracking-tight">API GTFS-Realtime</h2>
-            <p className="text-sm text-muted-foreground mt-1">
-              Feed abierto compatible con Google Maps, Transit App, OpenTripPlanner y cualquier cliente GTFS-RT.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            {endpoints.map((ep) => (
-              <article
-                key={ep.title}
-                className="group ios-press glass relative rounded-2xl p-6 hover:border-primary/40 hover:shadow-lg transition-all"
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                    <ep.icon className="w-4 h-4" />
-                  </div>
-                  <h3 className="text-lg font-semibold">{ep.title}</h3>
-                </div>
-                <p className="text-muted-foreground text-sm mb-4">{ep.description}</p>
-                <div className="flex flex-wrap gap-2 mb-3">
-                  <a
-                    href={ep.pb}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground rounded-md text-xs font-semibold hover:opacity-90 transition-opacity"
-                  >
-                    Protobuf <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <a
-                    href={ep.json}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border rounded-md text-xs font-semibold hover:bg-accent transition-colors"
-                  >
-                    JSON <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <CopyButton value={ep.pb} />
-                </div>
-                <code className="block text-[11px] text-muted-foreground bg-background border border-border rounded-md px-2 py-1.5 truncate font-mono">
-                  {ep.pb}
-                </code>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* GTFS Static */}
-        <section
-          aria-labelledby="static-title"
-          className="glass rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4"
-        >
-          <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-            <Download className="w-5 h-5" />
-          </div>
-          <div className="flex-1">
-            <h2 id="static-title" className="text-lg font-semibold">GTFS Static</h2>
-            <p className="text-sm text-muted-foreground">
-              Paradas, rutas, horarios y calendario en formato GTFS.
-            </p>
-          </div>
-          <a
-            href="/GTFS_Static.zip"
-            download
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
-          >
-            <Download className="w-3.5 h-3.5" /> Descargar .zip
           </a>
         </section>
 
