@@ -169,6 +169,7 @@ export type Database = {
           ends_at: string | null
           header: string
           id: string
+          notifications_scheduled: boolean
           route_ids: string[]
           starts_at: string
           stop_ids: string[]
@@ -185,6 +186,7 @@ export type Database = {
           ends_at?: string | null
           header: string
           id?: string
+          notifications_scheduled?: boolean
           route_ids?: string[]
           starts_at?: string
           stop_ids?: string[]
@@ -200,6 +202,7 @@ export type Database = {
           ends_at?: string | null
           header?: string
           id?: string
+          notifications_scheduled?: boolean
           route_ids?: string[]
           starts_at?: string
           stop_ids?: string[]

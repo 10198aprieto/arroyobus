@@ -1,0 +1,2 @@
+ALTER TABLE public.service_alerts ADD COLUMN IF NOT EXISTS notifications_scheduled boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.service_alerts.notifications_scheduled IS 'True for alerts created with a future start; existing scheduler delivers notifications only once the alert is active.';

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "./session.server";
 import { sendMessage } from "@/lib/telegram/api";
+import { validateAlertDates } from "./presentation";
 
 function escapeHtml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -45,6 +46,10 @@ export const createAlert = createServerFn({ method: "POST" })
   .inputValidator((d) => createSchema.parse(d))
   .handler(async ({ data }) => {
     await requireAdmin();
+    const now = Date.now();
+    const dateError = validateAlertDates(data.starts_at || "", data.ends_at || "", now);
+    if (dateError) return { ok: false as const, error: dateError };
+    const scheduled = Boolean(data.starts_at && Date.parse(data.starts_at) > now);
     const { supabaseAdmin } = await import("@/lib/admin/supabase-admin.server");
     const { error, data: row } = await supabaseAdmin.from("service_alerts").insert({
       header: data.header,
@@ -54,15 +59,17 @@ export const createAlert = createServerFn({ method: "POST" })
       stop_ids: data.stop_ids,
       route_ids: data.route_ids,
       url: data.url || null,
-      starts_at: data.starts_at || new Date().toISOString(),
+      starts_at: data.starts_at || new Date(now).toISOString(),
       ends_at: data.ends_at || null,
       active: true,
+      notifications_scheduled: scheduled,
     }).select().single();
     if (error) return { ok: false as const, error: error.message };
+    if (scheduled) return { ok: true as const, id: row.id, scheduled: true, channel: { ok: false }, push: { sent: 0 } };
 
     // Difusión al canal de Telegram (TELEGRAM_ALERTS_CHAT_ID)
     let channel: { ok: boolean; error?: string } = { ok: false, error: "TELEGRAM_ALERTS_CHAT_ID no configurado" };
-    const chatId = process.env.TELEGRAM_ALERTS_CHAT_ID;
+    const chatId = process.env["TELEGRAM_ALERTS_CHAT_ID"];
     if (chatId) {
       const lines = [
         `⚠️ <b>${escapeHtml(data.header)}</b>`,

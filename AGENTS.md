@@ -12,5 +12,6 @@
 - Record an arrival notification as delivered only after the push provider accepts it, so transient delivery failures remain retryable.
 
 - Keep admin presentation in focused panels under `src/components/admin`, with browser-safe status and validation helpers in `src/lib/admin/presentation.ts`; retain existing server authorization and mutation functions so presentation changes do not alter permissions or delivery rules.
+- Scheduled service alerts reuse the existing Telegram tick for delayed delivery; gate notifications by the active interval and record acceptance per recipient to prevent premature sends and allow retries.
 
 - Keep festive visibility in the browser-safe holiday helper and styles scoped to the festive band; this makes expiry testable without affecting transport indicators.

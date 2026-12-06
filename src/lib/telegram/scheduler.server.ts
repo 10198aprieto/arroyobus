@@ -2,6 +2,7 @@ import { fetchAllArrivals } from "@/lib/gtfsrt/fetch-arrivals";
 import { sendLocation, sendMessage } from "./api";
 import { escapeHtml, formatArrivalsMessage, formatVehicleLocation, minutesAway } from "./format";
 import { getStopById } from "./stops";
+import { alertNotificationsDue } from "@/lib/admin/presentation";
 import {
   chatAlreadyNotified,
   listActiveServiceAlerts,
@@ -99,10 +100,14 @@ export async function runTick(): Promise<{ alerts: number; reminders: number; se
         const desc = alert.description ? `\n${escapeHtml(alert.description)}` : "";
         const url = alert.url ? `\n\n🔗 <a href="${alert.url}">Más información</a>` : "";
         const body = `📢 <b>Aviso ArroyoBus</b>\n<b>${header}</b>${desc}${url}`;
-        for (const chatId of chatIds) {
+        const channelId = Number(process.env["TELEGRAM_ALERTS_CHAT_ID"]);
+        const recipients = new Set(chatIds);
+        if (alertNotificationsDue(alert, Date.now()) && Number.isSafeInteger(channelId) && channelId !== 0) recipients.add(channelId);
+        for (const chatId of recipients) {
           try {
             if (await chatAlreadyNotified(chatId, alert.id)) continue;
-            await sendMessage(chatId, body);
+            const response = await sendMessage(chatId, body);
+            if (!response?.ok) continue;
             await markAlertNotified(chatId, alert.id);
             serviceAlertsSent++;
           } catch (e) {

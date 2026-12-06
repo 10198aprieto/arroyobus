@@ -1,6 +1,7 @@
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { VAPID_PUBLIC_KEY } from "./config";
 import { arrivalIsDue, deliverArrivalOnce } from "./preferences";
+import { alertNotificationsDue } from "@/lib/admin/presentation";
 
 export interface PushNote { title: string; body: string; url?: string; tag?: string }
 
@@ -55,7 +56,7 @@ export async function broadcastPush(note: PushNote): Promise<{ sent: number }> {
 }
 
 /** Avisa cuando un bus está a pocos minutos de una parada vigilada. */
-export async function runArrivalPushTick(): Promise<{ sent: number }> {
+async function runArrivalPush(): Promise<{ sent: number }> {
   try {
     const sb = await admin();
     const { data } = await sb.from("push_subscriptions").select("*").eq("notify_arrivals", true).neq("stop_ids", "{}").limit(2000);
@@ -69,7 +70,7 @@ export async function runArrivalPushTick(): Promise<{ sent: number }> {
       const notified: Record<string, number> = { ...(s.notified || {}) };
       for (const k of Object.keys(notified)) {
         const timestamp = notified[k];
-        if (timestamp !== undefined && timestamp < now - 7200) delete notified[k];
+        if (!k.startsWith("service-alert|") && timestamp !== undefined && timestamp < now - 7200) delete notified[k];
       }
       let changed = false;
       for (const a of arrivals) {
@@ -92,4 +93,33 @@ export async function runArrivalPushTick(): Promise<{ sent: number }> {
     console.error("[push] tick", (e as Error).message);
     return { sent: 0 };
   }
+}
+
+/** Uses the existing tick, after arrival writes, so both preserve the device's delivery log. */
+export async function runArrivalPushTick(): Promise<{ sent: number }> {
+  const arrivals = await runArrivalPush();
+  let sent = arrivals.sent;
+  try {
+    const sb = await admin();
+    const { listActiveServiceAlerts } = await import("@/lib/telegram/db.server");
+    const alerts = (await listActiveServiceAlerts()).filter((alert) => alertNotificationsDue(alert, Date.now()));
+    if (!alerts.length) return { sent };
+    const { data, error } = await sb.from("push_subscriptions").select("*").eq("notify_alerts", true).limit(5000);
+    if (error) throw error;
+    for (const s of (data || []) as SubRow[]) {
+      const notified: Record<string, number> = { ...(s.notified || {}) };
+      for (const alert of alerts) {
+        if (!alertNotificationsDue(alert, Date.now())) continue;
+        const delivered = await deliverArrivalOnce(notified, `service-alert|${alert.id}`, Math.floor(Date.now() / 1000), () => pushOne(sb, s, {
+          title: `⚠️ ${alert.header}`, body: alert.description || "Nuevo aviso de servicio", url: "/avisos", tag: `alert-${alert.id}`,
+        }));
+        if (delivered) {
+          sent++;
+          const { error: updateError } = await sb.from("push_subscriptions").update({ notified }).eq("id", s.id);
+          if (updateError) throw updateError;
+        }
+      }
+    }
+  } catch (e) { console.error("[push] scheduled alerts tick", (e as Error).message); }
+  return { sent };
 }

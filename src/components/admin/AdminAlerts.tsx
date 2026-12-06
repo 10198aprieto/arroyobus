@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { createAlert, listAlertsAdmin, deactivateAlert, CAUSE_LABELS, EFFECT_LABELS, CAUSES, EFFECTS } from "@/lib/admin/alerts.functions";
-import { alertStatus, normalizedSearch, publicationFeedback, validateAlertEnd, type AdminAlert, type AlertStatus } from "@/lib/admin/presentation";
+import { alertStatus, normalizedSearch, publicationFeedback, validateAlertDates, type AdminAlert, type AlertStatus } from "@/lib/admin/presentation";
 import stopsData from "@/data/stops.json";
 
 const STOPS = stopsData as Array<{ id: string; name: string }>;
@@ -30,6 +30,7 @@ export default function AdminAlerts() {
   const [stopIds, setStopIds] = useState<string[]>([]);
   const [routeIds, setRouteIds] = useState<string[]>([]);
   const [url, setUrl] = useState("");
+  const [startsAt, setStartsAt] = useState("");
   const [endsAt, setEndsAt] = useState("");
   const [stopSearch, setStopSearch] = useState("");
   const [search, setSearch] = useState("");
@@ -49,21 +50,22 @@ export default function AdminAlerts() {
 
   const requestPublication = (e: React.FormEvent) => {
     e.preventDefault(); setFeedback(null);
-    const dateError = validateAlertEnd(endsAt);
+    const dateError = validateAlertDates(startsAt, endsAt);
     if (dateError) { setFeedback({ ok: false, text: dateError }); return; }
     if (!header.trim()) { setFeedback({ ok: false, text: "Escribe un título para el aviso." }); return; }
     setConfirmPublish(true);
   };
 
   const publish = async () => {
-    const dateError = validateAlertEnd(endsAt);
+    const dateError = validateAlertDates(startsAt, endsAt);
     if (dateError) { setFeedback({ ok: false, text: dateError }); setConfirmPublish(false); return; }
     setBusy(true); setFeedback(null);
     try {
-      const result = await create({ data: { header, description, cause, effect, stop_ids: stopIds, route_ids: routeIds, ...(url.trim() ? { url: url.trim() } : {}), ...(endsAt ? { ends_at: new Date(endsAt).toISOString() } : {}) } });
+      const result = await create({ data: { header, description, cause, effect, stop_ids: stopIds, route_ids: routeIds, ...(url.trim() ? { url: url.trim() } : {}), ...(startsAt ? { starts_at: new Date(startsAt).toISOString() } : {}), ...(endsAt ? { ends_at: new Date(endsAt).toISOString() } : {}) } });
       if (!result.ok) { setFeedback({ ok: false, text: `No se ha publicado el aviso. ${result.error}` }); return; }
       setFeedback({ ok: true, text: publicationFeedback(result) });
-      setHeader(""); setDescription(""); setStopIds([]); setRouteIds([]); setUrl(""); setEndsAt(""); setStopSearch("");
+      if (result.scheduled) setFilter("scheduled");
+      setHeader(""); setDescription(""); setStopIds([]); setRouteIds([]); setUrl(""); setStartsAt(""); setEndsAt(""); setStopSearch("");
       await refresh();
     } catch { setFeedback({ ok: false, text: "No hemos podido confirmar la publicación. Actualiza la lista antes de reintentarlo para evitar duplicados." }); }
     finally { setBusy(false); setConfirmPublish(false); }
@@ -92,6 +94,7 @@ export default function AdminAlerts() {
     <div className="flex flex-wrap gap-2 text-xs"><span className="rounded-md bg-muted px-2 py-1">{CAUSE_LABELS[cause]}</span><span className="rounded-md bg-muted px-2 py-1">{EFFECT_LABELS[effect]}</span></div>
     <p className="text-sm">{routeIds.length ? `Líneas: ${routeIds.map((id) => id === "Buho" ? "Búho" : id).join(", ")}` : "Todas las líneas"}</p>
     {stopIds.length > 0 && <p className="text-sm text-muted-foreground">{stopIds.map((id) => STOPS.find((stop) => stop.id === id)?.name ?? id).join(" · ")}</p>}
+    <p className="text-xs text-muted-foreground">{startsAt ? `Desde ${new Date(startsAt).toLocaleString("es-ES")}` : "Publicación inmediata"}</p>
     <p className="text-xs text-muted-foreground">{endsAt ? `Hasta ${new Date(endsAt).toLocaleString("es-ES")}` : "Sin fecha de finalización"}</p>
     {url && <p className="break-all text-xs text-muted-foreground">{url}</p>}
   </div>;
@@ -115,9 +118,10 @@ export default function AdminAlerts() {
               {stopSearch && filteredStops.length === 0 && <p className="text-sm text-muted-foreground">No hay paradas coincidentes.</p>}
               <ul className="space-y-1">{stopIds.map((stopId) => <li key={stopId} className="flex items-center gap-2 border-b border-border text-sm"><MapPin className="size-4 shrink-0 text-primary" /><span className="min-w-0 flex-1 break-words">{STOPS.find((stop) => stop.id === stopId)?.name ?? stopId}</span><Button type="button" variant="ghost" size="icon" className="size-11 shrink-0" aria-label={`Quitar parada ${stopId}`} onClick={() => setStopIds(stopIds.filter((value) => value !== stopId))}><X /></Button></li>)}</ul>
             </div>
+            <div className="space-y-2"><label htmlFor="alert-start" className="text-sm font-semibold">Fecha de inicio (opcional)</label><Input id="alert-start" type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} aria-describedby="alert-start-help" className="min-h-11 min-w-0" /><p id="alert-start-help" className="text-xs text-muted-foreground">Sin fecha: publicar ahora. Horas en la zona de tu dispositivo.</p></div>
             <div className="grid gap-4 sm:grid-cols-2"><div className="space-y-2"><label htmlFor="alert-url" className="text-sm font-semibold">Enlace adicional</label><Input id="alert-url" type="url" maxLength={500} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" className="min-h-11" /></div><div className="space-y-2"><label htmlFor="alert-end" className="text-sm font-semibold">Finalización</label><Input id="alert-end" type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="min-h-11 min-w-0" /></div></div>
           </fieldset>
-          <Button type="submit" disabled={busy || !header.trim()} className="min-h-11 w-full sm:w-auto">{busy ? <Loader2 className="motion-safe:animate-spin" /> : <Eye />}Revisar y publicar</Button>
+          <Button type="submit" disabled={busy || !header.trim()} className="min-h-11 w-full sm:w-auto">{busy ? <Loader2 className="motion-safe:animate-spin" /> : <Eye />}{startsAt ? "Revisar y programar" : "Revisar y publicar"}</Button>
         </form>
       </section>
       <aside aria-label="Vista previa del aviso" className="min-w-0 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"><p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase text-muted-foreground"><Eye className="size-4" />Vista previa</p>{preview}</aside>
@@ -128,9 +132,9 @@ export default function AdminAlerts() {
       {listError && <p role="alert" className="py-3 text-sm text-destructive">{listError}</p>}
       {items === null && loading && <p role="status" className="py-8 text-sm text-muted-foreground">Cargando avisos…</p>}
       {items !== null && visible.length === 0 && <div className="flex items-center gap-3 border-y border-border py-8 text-muted-foreground"><Check className="size-5" /><p className="text-sm">{search ? "No hay avisos que coincidan con tu búsqueda." : "No hay avisos en este estado."}</p></div>}
-      <ul className="divide-y divide-border">{visible.map((item) => <li key={item.id} className="flex flex-wrap items-start justify-between gap-3 py-5"><div className="min-w-0 flex-1 basis-56"><div className="flex flex-wrap items-center gap-2"><h3 className="break-words text-sm font-semibold">{item.header}</h3><span className={`rounded-md px-2 py-1 text-xs ${alertStatus(item, now) === "active" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>{STATUS_LABELS[alertStatus(item, now)]}</span></div><p className="mt-2 whitespace-pre-wrap break-words text-sm text-muted-foreground">{item.description}</p><p className="mt-2 text-xs text-muted-foreground">{EFFECT_LABELS[item.effect] ?? item.effect}{item.route_ids.length ? ` · ${item.route_ids.join(", ")}` : " · Todas las líneas"}{item.ends_at ? ` · Hasta ${new Date(item.ends_at).toLocaleString("es-ES")}` : " · Sin fecha de fin"}</p></div>{item.active && <Button variant="outline" className="min-h-11 text-destructive" disabled={busy} onClick={() => setConfirmDeactivate(item)}><Trash2 />Desactivar</Button>}</li>)}</ul>
+      <ul className="divide-y divide-border">{visible.map((item) => <li key={item.id} className="flex flex-wrap items-start justify-between gap-3 py-5"><div className="min-w-0 flex-1 basis-56"><div className="flex flex-wrap items-center gap-2"><h3 className="break-words text-sm font-semibold">{item.header}</h3><span className={`rounded-md px-2 py-1 text-xs ${alertStatus(item, now) === "active" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>{STATUS_LABELS[alertStatus(item, now)]}</span></div><p className="mt-2 whitespace-pre-wrap break-words text-sm text-muted-foreground">{item.description}</p><p className="mt-2 text-xs text-muted-foreground">{EFFECT_LABELS[item.effect] ?? item.effect}{item.route_ids.length ? ` · ${item.route_ids.join(", ")}` : " · Todas las líneas"}{` · Desde ${new Date(item.starts_at).toLocaleString("es-ES")}`}{item.ends_at ? ` · Hasta ${new Date(item.ends_at).toLocaleString("es-ES")}` : " · Sin fecha de fin"}</p></div>{item.active && <Button variant="outline" className="min-h-11 text-destructive" disabled={busy} onClick={() => setConfirmDeactivate(item)}><Trash2 />Desactivar</Button>}</li>)}</ul>
     </section>
-    <Dialog open={confirmPublish} onOpenChange={(open) => { if (!busy) setConfirmPublish(open); }}><DialogContent className="max-h-[85dvh] overflow-y-auto"><DialogHeader><DialogTitle>¿Publicar este aviso?</DialogTitle><DialogDescription>Se publicará en la web y se intentará enviar a Telegram y a los dispositivos con notificaciones activadas.</DialogDescription></DialogHeader>{preview}<DialogFooter className="gap-2"><Button variant="outline" disabled={busy} onClick={() => setConfirmPublish(false)}>Seguir editando</Button><Button disabled={busy} onClick={() => void publish()}>{busy ? <Loader2 className="motion-safe:animate-spin" /> : <Radio />}{busy ? "Publicando…" : "Confirmar publicación"}</Button></DialogFooter></DialogContent></Dialog>
+    <Dialog open={confirmPublish} onOpenChange={(open) => { if (!busy) setConfirmPublish(open); }}><DialogContent className="max-h-[85dvh] overflow-y-auto"><DialogHeader><DialogTitle>{startsAt ? "¿Programar este aviso?" : "¿Publicar este aviso?"}</DialogTitle><DialogDescription>{startsAt ? "Se mostrará en la web a partir de la fecha de inicio. Telegram y las notificaciones esperarán a la siguiente comprobación automática; no se enviarán ahora." : "Se publicará en la web y se intentará enviar a Telegram y a los dispositivos con notificaciones activadas."}</DialogDescription></DialogHeader>{preview}<DialogFooter className="gap-2"><Button variant="outline" disabled={busy} onClick={() => setConfirmPublish(false)}>Seguir editando</Button><Button disabled={busy} onClick={() => void publish()}>{busy ? <Loader2 className="motion-safe:animate-spin" /> : <Radio />}{busy ? "Guardando…" : startsAt ? "Confirmar programación" : "Confirmar publicación"}</Button></DialogFooter></DialogContent></Dialog>
     <Dialog open={confirmDeactivate !== null} onOpenChange={(open) => { if (!open && !busy) setConfirmDeactivate(null); }}><DialogContent><DialogHeader><DialogTitle>¿Desactivar el aviso?</DialogTitle><DialogDescription>Dejará de mostrarse como aviso activo. El mensaje ya enviado a Telegram no se eliminará.</DialogDescription></DialogHeader><p className="break-words text-sm font-semibold">{confirmDeactivate?.header}</p><DialogFooter className="gap-2"><Button variant="outline" disabled={busy} onClick={() => setConfirmDeactivate(null)}>Cancelar</Button><Button variant="destructive" disabled={busy} onClick={() => void endAlert()}>{busy ? <Loader2 className="motion-safe:animate-spin" /> : <Trash2 />}Desactivar aviso</Button></DialogFooter></DialogContent></Dialog>
   </div>;
 }
