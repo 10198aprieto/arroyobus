@@ -15,4 +15,4 @@
 - Scheduled service alerts reuse the existing Telegram tick for delayed delivery; gate notifications by the active interval and record acceptance per recipient to prevent premature sends and allow retries.
 
 - Keep festive visibility in the browser-safe holiday helper and styles scoped to the festive band; this makes expiry testable without affecting transport indicators.
-- The Android shell lives in `android/` and uses Capacitor to load `https://arroyobus.net`; keep its Firebase package `com.arroyobus` aligned with `google-services.json`, and send native notification presentation plus safe web data in the shared FCM payload.
+- The Android shell lives in `android/` and uses Capacitor to load `https://arroyobus.net`; keep its Firebase package `com.android.arroyobusproyectoindependiente` aligned with `google-services.json`, and send native notification presentation plus safe web data in the shared FCM payload.

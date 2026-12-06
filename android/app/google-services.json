@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:563241747630:android:715cf9e441224c9ffa593f",
+        "android_client_info": {
+          "package_name": "com.android.arroyobusproyectoindependiente"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH5qRrd_fx0Jmp5SI2sWFXR5XuMYbcX6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:563241747630:android:c0f21aee9a3145d0fa593f",
         "android_client_info": {
           "package_name": "com.android.myapplication"

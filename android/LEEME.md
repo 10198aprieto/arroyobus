@@ -24,7 +24,7 @@ No funciona sin conexión: el mapa, los datos y los avisos se cargan desde la we
 5. Conecta un teléfono Android con depuración USB o crea un emulador.
 6. Pulsa **Run ▶**.
 
-La configuración `google-services.json` ya está incluida en `app/` y corresponde al identificador `com.arroyobus`. No la sustituyas por la configuración de otro proyecto Firebase.
+La configuración `google-services.json` ya está incluida en `app/` y corresponde al identificador `com.android.arroyobusproyectoindependiente`. No la sustituyas por la configuración de otro proyecto Firebase.
 
 ## Activar notificaciones
 

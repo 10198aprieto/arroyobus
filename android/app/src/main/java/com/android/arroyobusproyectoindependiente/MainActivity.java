@@ -1,4 +1,4 @@
-package com.arroyobus;
+package com.android.arroyobusproyectoindependiente;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

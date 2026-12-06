@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
-  appId: "com.arroyobus",
+  appId: "com.android.arroyobusproyectoindependiente",
   appName: "ArroyoBus",
   webDir: "public",
   server: {

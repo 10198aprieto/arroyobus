@@ -7,4 +7,5 @@
 - [x] Verificar la sincronización independiente y las 27 pruebas del proyecto.
 - [x] Compilar y verificar la firma de una APK de prueba; empaquetar el proyecto con una guía.
 - [x] Generar una segunda APK para Android 15 con empaquetado y firma revalidados; queda por confirmar su instalación en el teléfono.
+- [x] Cambiar a com.android.arroyobusproyectoindependiente con el nuevo google-services.json.
 - [ ] Comprobar la recepción de una notificación remota real en un teléfono Android (requiere instalar la APK y activar las notificaciones en ese dispositivo).
