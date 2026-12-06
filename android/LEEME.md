@@ -18,8 +18,12 @@ No funciona sin conexión: el mapa, los datos y los avisos se cargan desde la we
 ## Abrir y ejecutar
 
 1. Instala **Node 24 o posterior**, una versión reciente de **Android Studio** con **JDK 21** y **Android SDK 37** (mira el apartado de abajo si te falta).
-2. La carpeta `android` debe estar **dentro de la raíz del proyecto**, junto a `package.json` y `node_modules`, porque los complementos nativos se leen desde ahí. Si has descargado solo este paquete, copia `android/` y `capacitor.config.ts` a la raíz del proyecto ArroyoBus (o clona el repositorio).
-3. En esa raíz ejecuta `npm ci`. Si trabajas sobre el repositorio completo, utiliza su instalación habitual de dependencias.
+2. Descomprime el paquete: ya trae `package.json`, `package-lock.json`, `capacitor.config.ts` y la carpeta `android` juntos.
+3. Abre una terminal **dentro de esa carpeta** y ejecuta `npm ci`. Tarda un par de minutos y crea `node_modules`, que es lo que necesitan los complementos nativos.
+
+   En Windows: abre la carpeta en el Explorador, escribe `cmd` en la barra de direcciones y pulsa Enter. En el Mac: botón derecho sobre la carpeta → **Servicios → Nueva ventana de Terminal en la carpeta**. Luego escribe `npm ci` y pulsa Enter.
+
+   Si sale «npm no se reconoce» o `npm: command not found`, instala Node.js LTS desde https://nodejs.org y vuelve a abrir la terminal.
 4. Abre la carpeta `android` desde Android Studio.
 5. Espera a que termine la sincronización de Gradle.
 6. Conecta un teléfono Android con depuración USB o crea un emulador.
