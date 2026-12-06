@@ -4,67 +4,42 @@ import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
-import { VAPID_PUBLIC_KEY } from "@/lib/push/config";
-import { savePushSubscription, deletePushSubscription } from "@/lib/push/push.functions";
+import { deleteFirebasePushToken, firebaseWebPushConfigured, firebaseWorkerRegistration, getFirebasePushToken } from "@/lib/push/firebase";
+import { saveFcmSubscription, deleteFcmSubscription } from "@/lib/push/push.functions";
 import { MAX_PUSH_STOPS, PUSH_PREFERENCES_KEY, normalizePreferences, requirePushSuccess, pushErrorMessage, withPushTimeout, type PushPreferences } from "@/lib/push/preferences";
 import { loadPlaces } from "@/lib/favorites";
 import stopsData from "@/data/stops.json";
 
 const STOPS = (stopsData as Array<{ id: string; name: string }>).slice().sort((a, b) => a.name.localeCompare(b.name, "es"));
-type State = "loading" | "unsupported" | "iframe" | "ios-install" | "denied" | "off" | "on";
+type State = "loading" | "not-configured" | "unsupported" | "iframe" | "ios-install" | "denied" | "off" | "on";
 const searchText = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-function b64ToBytes(b64: string) {
-  const s = atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from(s, (c) => c.charCodeAt(0));
-}
-
-async function registration() {
-  const reg = await navigator.serviceWorker.register("/sw-push.js");
-  if (reg.active) return reg;
-  // A subscription requires an activated worker, not merely a registered one.
-  await new Promise<void>((resolve, reject) => {
-    const worker = reg.installing ?? reg.waiting;
-    if (!worker) { reject(new Error("No se han preparado las notificaciones. Vuelve a intentarlo.")); return; }
-    const timeout = window.setTimeout(() => { worker.removeEventListener("statechange", check); reject(new Error("Las notificaciones tardan en prepararse. Vuelve a intentarlo.")); }, 15000);
-    function check() {
-      if (worker?.state === "activated") { clearTimeout(timeout); worker.removeEventListener("statechange", check); resolve(); }
-      else if (worker?.state === "redundant") { clearTimeout(timeout); worker.removeEventListener("statechange", check); reject(new Error("No se han preparado las notificaciones. Vuelve a intentarlo.")); }
-    }
-    worker.addEventListener("statechange", check);
-    check();
-  });
-  return reg;
-}
 
 export default function PushToggle() {
   const id = useId();
   const [state, setState] = useState<State>("loading");
   const [busy, setBusy] = useState(false);
+  const [token, setToken] = useState("");
   const [prefs, setPrefs] = useState<PushPreferences>(normalizePreferences(null));
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [search, setSearch] = useState("");
-  const save = useServerFn(savePushSubscription);
-  const del = useServerFn(deletePushSubscription);
+  const save = useServerFn(saveFcmSubscription);
+  const del = useServerFn(deleteFcmSubscription);
 
-  const sync = async (sub: PushSubscription, next: PushPreferences) => {
-    const json = sub.toJSON();
-    const p256dh = json.keys?.["p256dh"];
-    const auth = json.keys?.["auth"];
-    if (!p256dh || !auth) throw new Error("No se ha creado la suscripción. Desactiva y vuelve a activar las notificaciones.");
-    requirePushSuccess(await withPushTimeout(save({ data: { endpoint: sub.endpoint, p256dh, auth, ...next } })));
+  const sync = async (deviceToken: string, next: PushPreferences) => {
+    requirePushSuccess(await withPushTimeout(save({ data: { token: deviceToken, ...next } })));
     try { localStorage.setItem(PUSH_PREFERENCES_KEY, JSON.stringify(next)); } catch { /* Storage can be unavailable in private mode. */ }
     setDirty(false);
   };
 
   useEffect(() => {
     let cancelled = false;
-    let initial = normalizePreferences(null, loadPlaces().map((p) => p.stopId));
+    let initial = normalizePreferences(null, loadPlaces().map((place) => place.stopId));
     try { initial = normalizePreferences(JSON.parse(localStorage.getItem(PUSH_PREFERENCES_KEY) || "null"), initial.stopIds); } catch { /* Use favorites only for initial migration. */ }
     setPrefs(initial);
     const init = async () => {
+      if (!firebaseWebPushConfigured()) { setState("not-configured"); return; }
       if (window.top !== window.self) { setState("iframe"); return; }
       if (!window.isSecureContext) { setState("unsupported"); return; }
       const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -72,16 +47,18 @@ export default function PushToggle() {
       if (ios && !standalone) { setState("ios-install"); return; }
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) { setState("unsupported"); return; }
       if (Notification.permission === "denied") { setState("denied"); return; }
-      const reg = await navigator.serviceWorker.getRegistration("/sw-push.js");
-      const sub = await reg?.pushManager.getSubscription();
+      const registration = await navigator.serviceWorker.getRegistration();
+      const subscription = await registration?.pushManager.getSubscription();
+      if (!subscription || Notification.permission !== "granted") { if (!cancelled) setState("off"); return; }
+      const result = await getFirebasePushToken(false);
       if (cancelled) return;
-      setState(sub ? "on" : "off");
-      if (sub) {
-        setBusy(true);
-        try { await sync(sub, initial); }
-        catch { if (!cancelled) { setDirty(true); setError("La suscripción de este dispositivo no se ha podido sincronizar. Pulsa Guardar preferencias para reintentarlo."); } }
-        finally { if (!cancelled) setBusy(false); }
-      }
+      if (result.status !== "registered") { setState(result.status === "denied" ? "denied" : "off"); return; }
+      setToken(result.token);
+      setState("on");
+      setBusy(true);
+      try { await sync(result.token, initial); }
+      catch { if (!cancelled) { setDirty(true); setError("La suscripción de este dispositivo no se ha podido sincronizar. Pulsa Guardar preferencias para reintentarlo."); } }
+      finally { if (!cancelled) setBusy(false); }
     };
     void init().catch(() => { if (!cancelled) { setState("off"); setError("No hemos podido comprobar las notificaciones. Puedes volver a intentarlo."); } });
     return () => { cancelled = true; };
@@ -92,52 +69,59 @@ export default function PushToggle() {
   const run = async (action: () => Promise<void>) => {
     setBusy(true); setError(""); setStatus("");
     try { await action(); }
-    catch (e) { setError(pushErrorMessage(e)); }
+    catch (reason) { setError(pushErrorMessage(reason)); }
     finally { setBusy(false); }
   };
 
-  const activate = () => {
-    // Request permission directly in the tap handler, before awaiting worker setup (Safari).
-    const permission = Notification.permission === "granted" ? Promise.resolve("granted") : Notification.requestPermission();
-    void run(async () => {
-      const result = await permission;
-      if (result !== "granted") {
-        if (result === "denied") setState("denied");
-        else setStatus("No se han activado las notificaciones. Puedes intentarlo cuando quieras.");
-        return;
-      }
-      const reg = await registration();
-      const sub = await reg.pushManager.getSubscription() ?? await withPushTimeout(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC_KEY) }));
-      await sync(sub, prefs);
-      setState("on"); setStatus("Notificaciones activadas en este dispositivo.");
-    });
-  };
+  const activate = () => void run(async () => {
+    const result = await withPushTimeout(getFirebasePushToken(true));
+    if (result.status !== "registered") {
+      if (result.status === "denied") setState("denied");
+      else if (result.status === "not-configured") setState("not-configured");
+      else if (result.status === "open-in-new-tab") setState("iframe");
+      else if (result.status === "unsupported") setState("unsupported");
+      else setStatus("No se han activado las notificaciones. Puedes intentarlo cuando quieras.");
+      return;
+    }
+    await sync(result.token, prefs);
+    setToken(result.token);
+    setState("on");
+    setStatus("Notificaciones de Firebase activadas en este dispositivo.");
+  });
 
   const deactivate = () => void run(async () => {
-    const reg = await navigator.serviceWorker.getRegistration("/sw-push.js");
-    const sub = await reg?.pushManager.getSubscription();
-    if (sub) {
-      requirePushSuccess(await withPushTimeout(del({ data: { endpoint: sub.endpoint } })));
-      if (!await sub.unsubscribe()) throw new Error("No se ha podido desactivar este dispositivo. Vuelve a intentarlo.");
+    let deviceToken = token;
+    if (!deviceToken) {
+      const result = await getFirebasePushToken(false);
+      if (result.status === "registered") deviceToken = result.token;
     }
-    setState("off"); setStatus("Notificaciones desactivadas en este dispositivo.");
+    if (deviceToken) requirePushSuccess(await withPushTimeout(del({ data: { token: deviceToken } })));
+    await deleteFirebasePushToken();
+    setToken("");
+    setState("off");
+    setStatus("Notificaciones desactivadas en este dispositivo.");
   });
 
   const saveSettings = () => void run(async () => {
-    const reg = await navigator.serviceWorker.getRegistration("/sw-push.js");
-    const sub = await reg?.pushManager.getSubscription();
-    if (!sub) { setState("off"); throw new Error("Tu suscripción ha caducado. Activa las notificaciones de nuevo."); }
-    await sync(sub, prefs); setStatus("Preferencias guardadas.");
+    if (!token) { setState("off"); throw new Error("Tu suscripción ha caducado. Activa las notificaciones de nuevo."); }
+    await sync(token, prefs);
+    setStatus("Preferencias guardadas.");
   });
 
   const test = () => void run(async () => {
-    const reg = await registration();
-    await reg.showNotification("🚌 ArroyoBus · prueba", { body: "Así verás los avisos en este dispositivo.", icon: "/apple-touch-icon.png", tag: "arroyobus-local-test", data: { url: "/" } });
-    setStatus("Prueba enviada a este dispositivo; no comprueba la entrega desde el servidor.");
+    const registration = await firebaseWorkerRegistration();
+    await registration.showNotification("🚌 ArroyoBus · prueba", {
+      body: "Así verás los avisos de Firebase en este dispositivo.",
+      icon: "/apple-touch-icon.png",
+      tag: "arroyobus-local-test",
+      data: { url: "/" },
+    });
+    setStatus("Prueba mostrada en este dispositivo; no comprueba la entrega desde Firebase.");
   });
 
   const change = (next: PushPreferences) => { setPrefs(next); setDirty(true); setStatus(""); };
-  const msg: Partial<Record<State, string>> = {
+  const messages: Partial<Record<State, string>> = {
+    "not-configured": "Falta activar «Incluir web push» en la conexión de Firebase Cloud Messaging. Después podrás activar las notificaciones aquí.",
     unsupported: "Este navegador no permite notificaciones. Prueba con un navegador actualizado y una conexión segura.",
     iframe: "Abre ArroyoBus en una pestaña propia para activar las notificaciones.",
     "ios-install": "En iPhone o iPad: Compartir → Añadir a pantalla de inicio. Después abre ArroyoBus desde su icono (iOS 16.4 o posterior).",
@@ -153,7 +137,7 @@ export default function PushToggle() {
         </div>
         <div className="min-w-0 flex-1">
           <h3 id={`${id}-title`} className="font-display text-lg font-bold">Tu bus, sin estar pendiente</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{msg[state] ?? (state === "loading" ? "Comprobando notificaciones…" : state === "on" ? "Notificaciones activadas en este dispositivo." : "Recibe avisos del servicio y próximas llegadas.")}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{messages[state] ?? (state === "loading" ? "Comprobando notificaciones…" : state === "on" ? "Notificaciones de Firebase activadas en este dispositivo." : "Recibe avisos del servicio y próximas llegadas.")}</p>
         </div>
         {(state === "off" || state === "on") && <Button variant={state === "on" ? "outline" : "default"} className="min-h-11 w-full sm:w-auto" disabled={busy} onClick={state === "on" ? deactivate : activate}>
           {busy ? <Loader2 className="motion-safe:animate-spin" /> : state === "on" ? <BellOff /> : <Bell />}{state === "on" ? "Desactivar" : "Activar"}
@@ -170,9 +154,9 @@ export default function PushToggle() {
           </ul>
           {prefs.stopIds.length === 0 && <p className="text-sm text-muted-foreground">Añade una parada para recibir avisos de llegada.</p>}
           <label htmlFor={`${id}-search`} className="sr-only">Buscar parada por nombre o número</label>
-          <Input id={`${id}-search`} placeholder="Buscar parada por nombre o número" value={search} disabled={busy || prefs.stopIds.length >= MAX_PUSH_STOPS} onChange={(e) => setSearch(e.target.value)} className="min-h-11" />
+          <Input id={`${id}-search`} placeholder="Buscar parada por nombre o número" value={search} disabled={busy || prefs.stopIds.length >= MAX_PUSH_STOPS} onChange={(event) => setSearch(event.target.value)} className="min-h-11" />
           <label htmlFor={`${id}-stop`} className="sr-only">Añadir parada vigilada</label>
-          <select id={`${id}-stop`} value="" disabled={busy || prefs.stopIds.length >= MAX_PUSH_STOPS} onChange={(e) => { if (!e.target.value) return; change({ ...prefs, stopIds: [...prefs.stopIds, e.target.value] }); setSearch(""); }} className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground">
+          <select id={`${id}-stop`} value="" disabled={busy || prefs.stopIds.length >= MAX_PUSH_STOPS} onChange={(event) => { if (!event.target.value) return; change({ ...prefs, stopIds: [...prefs.stopIds, event.target.value] }); setSearch(""); }} className="min-h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground">
             <option value="">{matches.length ? "+ Añadir parada…" : "No hay paradas coincidentes"}</option>
             {matches.map((stop) => <option key={stop.id} value={stop.id}>{stop.id} · {stop.name}</option>)}
           </select>

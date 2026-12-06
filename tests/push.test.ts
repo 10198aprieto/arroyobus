@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { arrivalIsDue, deliverArrivalOnce, normalizePreferences, requirePushSuccess } from "../src/lib/push/preferences";
+import { isStaleFcmToken, safeFcmPath } from "../src/lib/push/fcm";
 
 test("initial notification stops migrate favorites but later explicit empty stops stay empty", () => {
   expect(normalizePreferences(null, ["46"]).stopIds).toEqual(["46"]);
@@ -40,4 +41,17 @@ test("a failed push is retried and a successful delivery is not repeated", async
   expect(notified["trip|46"]).toBe(1001);
   expect(await deliverArrivalOnce(notified, "trip|46", 1002, send)).toBe(false);
   expect(calls).toBe(2);
+});
+
+test("Firebase tokens are removed only for stale-token responses", () => {
+  expect(isStaleFcmToken(404, '{"error":{"status":"UNREGISTERED"}}')).toBe(true);
+  expect(isStaleFcmToken(400, '{"error":{"status":"INVALID_ARGUMENT"}}')).toBe(true);
+  expect(isStaleFcmToken(500, "UNREGISTERED")).toBe(false);
+  expect(isStaleFcmToken(403, "PERMISSION_DENIED")).toBe(false);
+});
+
+test("Firebase notification destinations stay on ArroyoBus", () => {
+  expect(safeFcmPath("/app?parada=46")).toBe("/app?parada=46");
+  expect(safeFcmPath("https://other.example/phishing")).toBe("/");
+  expect(safeFcmPath("//other.example/phishing")).toBe("/");
 });

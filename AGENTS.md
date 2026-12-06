@@ -8,7 +8,7 @@
 - Wrapped 2026 stats = fixed Lovable-analytics baseline (1 Jan–4 Dec 2026) in src/lib/wrapped/stats.ts plus anonymous per-session counters in wrapped_counts from 5 Dec only, so the two never overlap; counters record only on the published hosts.
 - Wrapped songs are Lovable Assets pointers in src/assets/wrapped/, discovered via import.meta.glob; add a song by uploading another pointer there.
 
-- Push notification preferences are device-local and explicitly synchronized through the existing subscription RPC; migrate favorites only on first use so notification stop edits never change favorites. Keep the dedicated messaging worker separate from any offline worker.
+- Push notifications use Firebase Cloud Messaging through its linked connector; store registration tokens in fcm_subscriptions and expose only the connection-provided VITE web configuration to browser code. Preferences stay device-local and explicitly synchronized through the FCM subscription RPC; migrate favorites only on first use so notification stop edits never change favorites. Keep firebase-messaging-sw.js separate from any offline worker.
 - Record an arrival notification as delivered only after the push provider accepts it, so transient delivery failures remain retryable.
 
 - Keep admin presentation in focused panels under `src/components/admin`, with browser-safe status and validation helpers in `src/lib/admin/presentation.ts`; retain existing server authorization and mutation functions so presentation changes do not alter permissions or delivery rules.

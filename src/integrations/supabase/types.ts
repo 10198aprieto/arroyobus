@@ -116,6 +116,43 @@ export type Database = {
         }
         Relationships: []
       }
+      fcm_subscriptions: {
+        Row: {
+          arrival_minutes: number
+          created_at: string
+          id: string
+          notified: NonNullable<Json>
+          notify_alerts: boolean
+          notify_arrivals: boolean
+          stop_ids: string[]
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          arrival_minutes?: number
+          created_at?: string
+          id?: string
+          notified?: NonNullable<Json>
+          notify_alerts?: boolean
+          notify_arrivals?: boolean
+          stop_ids?: string[]
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          arrival_minutes?: number
+          created_at?: string
+          id?: string
+          notified?: NonNullable<Json>
+          notify_alerts?: boolean
+          notify_arrivals?: boolean
+          stop_ids?: string[]
+          token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       push_subscriptions: {
         Row: {
           arrival_minutes: number
@@ -449,6 +486,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_fcm_subscription: { Args: { _token: string }; Returns: undefined }
       delete_push_subscription: {
         Args: { _endpoint: string }
         Returns: undefined
@@ -470,6 +508,15 @@ export type Database = {
       }
       track_wrapped_event: {
         Args: { _key: string; _kind: string }
+        Returns: undefined
+      }
+      upsert_fcm_subscription: {
+        Args: {
+          _alerts: boolean
+          _arrivals: boolean
+          _stop_ids: string[]
+          _token: string
+        }
         Returns: undefined
       }
       upsert_push_subscription: {

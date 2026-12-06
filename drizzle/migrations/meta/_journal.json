@@ -29,6 +29,13 @@
       "when": 1796569948984,
       "tag": "0003_scheduled_service_alert_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796571936584,
+      "tag": "0004_add_firebase_push_subscriptions",
+      "breakpoints": true
     }
   ]
 }
