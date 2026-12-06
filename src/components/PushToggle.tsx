@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { deleteFirebasePushToken, firebaseWebPushConfigured, firebaseWorkerRegistration, getFirebasePushToken } from "@/lib/push/firebase";
 import { saveFcmSubscription, deleteFcmSubscription } from "@/lib/push/push.functions";
+import { getNativePushToken, isAndroidApp, nativePushEnabled, nativePushPermission, setNativePushEnabled, showNativeTestNotification } from "@/lib/push/native";
 import { MAX_PUSH_STOPS, PUSH_PREFERENCES_KEY, normalizePreferences, requirePushSuccess, pushErrorMessage, withPushTimeout, type PushPreferences } from "@/lib/push/preferences";
 import { loadPlaces } from "@/lib/favorites";
 import stopsData from "@/data/stops.json";
@@ -39,6 +40,21 @@ export default function PushToggle() {
     try { initial = normalizePreferences(JSON.parse(localStorage.getItem(PUSH_PREFERENCES_KEY) || "null"), initial.stopIds); } catch { /* Use favorites only for initial migration. */ }
     setPrefs(initial);
     const init = async () => {
+      if (isAndroidApp()) {
+        const permission = await nativePushPermission();
+        if (permission === "denied") { setState("denied"); return; }
+        if (permission !== "granted" || !nativePushEnabled()) { setState("off"); return; }
+        const result = await getNativePushToken(false);
+        if (cancelled) return;
+        if (result.status !== "registered") { setState(result.status === "denied" ? "denied" : "off"); return; }
+        setToken(result.token);
+        setState("on");
+        setBusy(true);
+        try { await sync(result.token, initial); }
+        catch { if (!cancelled) { setDirty(true); setError("La suscripción de este dispositivo no se ha podido sincronizar. Pulsa Guardar preferencias para reintentarlo."); } }
+        finally { if (!cancelled) setBusy(false); }
+        return;
+      }
       if (!firebaseWebPushConfigured()) { setState("not-configured"); return; }
       if (window.top !== window.self) { setState("iframe"); return; }
       if (!window.isSecureContext) { setState("unsupported"); return; }
@@ -74,7 +90,7 @@ export default function PushToggle() {
   };
 
   const activate = () => void run(async () => {
-    const result = await withPushTimeout(getFirebasePushToken(true));
+    const result = await withPushTimeout(isAndroidApp() ? getNativePushToken(true) : getFirebasePushToken(true));
     if (result.status !== "registered") {
       if (result.status === "denied") setState("denied");
       else if (result.status === "not-configured") setState("not-configured");
@@ -84,6 +100,7 @@ export default function PushToggle() {
       return;
     }
     await sync(result.token, prefs);
+    if (isAndroidApp()) setNativePushEnabled(true);
     setToken(result.token);
     setState("on");
     setStatus("Notificaciones de Firebase activadas en este dispositivo.");
@@ -92,11 +109,12 @@ export default function PushToggle() {
   const deactivate = () => void run(async () => {
     let deviceToken = token;
     if (!deviceToken) {
-      const result = await getFirebasePushToken(false);
+      const result = isAndroidApp() ? await getNativePushToken(false) : await getFirebasePushToken(false);
       if (result.status === "registered") deviceToken = result.token;
     }
     if (deviceToken) requirePushSuccess(await withPushTimeout(del({ data: { token: deviceToken } })));
-    await deleteFirebasePushToken();
+    if (isAndroidApp()) setNativePushEnabled(false);
+    else await deleteFirebasePushToken();
     setToken("");
     setState("off");
     setStatus("Notificaciones desactivadas en este dispositivo.");
@@ -109,6 +127,11 @@ export default function PushToggle() {
   });
 
   const test = () => void run(async () => {
+    if (isAndroidApp()) {
+      await showNativeTestNotification();
+      setStatus("Prueba mostrada en este dispositivo; no comprueba la entrega desde Firebase.");
+      return;
+    }
     const registration = await firebaseWorkerRegistration();
     await registration.showNotification("🚌 ArroyoBus · prueba", {
       body: "Así verás los avisos de Firebase en este dispositivo.",
@@ -125,7 +148,9 @@ export default function PushToggle() {
     unsupported: "Este navegador no permite notificaciones. Prueba con un navegador actualizado y una conexión segura.",
     iframe: "Abre ArroyoBus en una pestaña propia para activar las notificaciones.",
     "ios-install": "En iPhone o iPad: Compartir → Añadir a pantalla de inicio. Después abre ArroyoBus desde su icono (iOS 16.4 o posterior).",
-    denied: "Las notificaciones están bloqueadas. Permítelas en los ajustes de esta web en tu navegador y vuelve a cargar la página.",
+    denied: isAndroidApp()
+      ? "Las notificaciones están bloqueadas. Permítelas en Ajustes de Android → Aplicaciones → ArroyoBus → Notificaciones y vuelve aquí."
+      : "Las notificaciones están bloqueadas. Permítelas en los ajustes de esta web en tu navegador y vuelve a cargar la página.",
   };
   const matches = STOPS.filter((stop) => !prefs.stopIds.includes(stop.id) && searchText(`${stop.name} ${stop.id}`).includes(searchText(search)));
 

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { arrivalIsDue, deliverArrivalOnce, normalizePreferences, requirePushSuccess } from "../src/lib/push/preferences";
-import { isStaleFcmToken, safeFcmPath } from "../src/lib/push/fcm";
+import { buildFcmMessage, isStaleFcmToken, safeFcmPath } from "../src/lib/push/fcm";
 
 test("initial notification stops migrate favorites but later explicit empty stops stay empty", () => {
   expect(normalizePreferences(null, ["46"]).stopIds).toEqual(["46"]);
@@ -54,4 +54,25 @@ test("Firebase notification destinations stay on ArroyoBus", () => {
   expect(safeFcmPath("/app?parada=46")).toBe("/app?parada=46");
   expect(safeFcmPath("https://other.example/phishing")).toBe("/");
   expect(safeFcmPath("//other.example/phishing")).toBe("/");
+});
+
+test("Firebase messages include native Android presentation and safe web data", () => {
+  const payload = buildFcmMessage("device-token", {
+    title: "Bus llegando",
+    body: "Línea Roja · 5 min",
+    url: "/app?parada=46",
+    tag: "trip|46",
+  });
+  expect(payload.message.notification).toEqual({ title: "Bus llegando", body: "Línea Roja · 5 min" });
+  expect(payload.message.android).toMatchObject({
+    priority: "HIGH",
+    notification: { channelId: "arroyobus-service", icon: "ic_stat_arroyobus", tag: "trip|46" },
+  });
+  expect(payload.message.data).toEqual({ title: "Bus llegando", body: "Línea Roja · 5 min", path: "/app?parada=46", tag: "trip|46" });
+  expect(payload.message.webpush.headers.TTL).toBe("600");
+});
+
+test("Firebase native messages cannot carry an external destination", () => {
+  const payload = buildFcmMessage("device-token", { title: "Aviso", body: "Servicio", url: "https://other.example/phishing" });
+  expect(payload.message.data.path).toBe("/");
 });

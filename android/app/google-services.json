@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "563241747630",
+    "project_id": "arroyobus-dd391",
+    "storage_bucket": "arroyobus-dd391.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563241747630:android:c0f21aee9a3145d0fa593f",
+        "android_client_info": {
+          "package_name": "com.android.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH5qRrd_fx0Jmp5SI2sWFXR5XuMYbcX6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563241747630:android:201419dfe8fa9ee1fa593f",
+        "android_client_info": {
+          "package_name": "com.arroyobus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH5qRrd_fx0Jmp5SI2sWFXR5XuMYbcX6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:563241747630:android:f5291d854cf90970fa593f",
+        "android_client_info": {
+          "package_name": "com.geoactio.arroyo_encomienda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH5qRrd_fx0Jmp5SI2sWFXR5XuMYbcX6A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

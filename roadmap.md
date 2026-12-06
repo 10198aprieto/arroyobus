@@ -1,10 +1,9 @@
-# Mejoras de /admin
-- [x] Añadir fecha de inicio, validar el intervalo y confirmar programación.
-- [x] Diferir Telegram y push hasta que el aviso esté activo.
-- [x] Verificar un aviso futuro con sesión de administración sin enviar notificaciones reales.
-- [x] Reorganizar el panel en avisos, mensajes rápidos, ajustes y servicios.
-- [x] Añadir vista previa y confirmación para publicar o desactivar avisos.
-- [x] Mejorar búsquedas, estados, fechas, errores y guardado explícito de ajustes.
-- [x] Comprobar el panel con sesión real en ordenador y móvil sin difundir avisos de prueba.
-
-Comprobados: acceso, sesión tras recarga, cierre de sesión, vista previa, cancelación, persistencia entre pestañas, fechas y ausencia de desbordamiento. No se han publicado avisos ni modificado ajustes reales.
+# Aplicación Android de ArroyoBus
+- [x] Configurar Capacitor para cargar la web publicada en arroyobus.net.
+- [x] Crear el proyecto Android Studio con icono, pantalla de inicio y permisos de ubicación.
+- [x] Gestionar botón Atrás, enlaces externos y apertura de avisos.
+- [x] Adaptar la activación y preferencias de Firebase al dispositivo Android.
+- [x] Integrar google-services.json con el paquete com.arroyobus y el mismo proyecto Firebase de la web.
+- [x] Verificar la sincronización independiente y las 27 pruebas del proyecto.
+- [x] Compilar y verificar la firma de una APK de prueba; empaquetar el proyecto con una guía.
+- [ ] Comprobar la recepción de una notificación remota real en un teléfono Android (requiere instalar la APK y activar las notificaciones en ese dispositivo).

@@ -5,6 +5,7 @@ import PetitionBanner from "@/components/PetitionBanner";
 import MarqueeBanner from "@/components/MarqueeBanner";
 import HolidayBanner from "@/components/HolidayBanner";
 import WrappedTracker from "@/components/WrappedTracker";
+import NativeAppBridge from "@/components/NativeAppBridge";
 import FeedbackPopup from "@/components/FeedbackPopup";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import { Analytics } from "@vercel/analytics/react";
@@ -139,6 +140,7 @@ function RootComponent() {
       <FeedbackPopup />
       <AnalyticsLoader />
       <WrappedTracker />
+      <NativeAppBridge />
       <Analytics />
     </>
   );

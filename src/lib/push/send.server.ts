@@ -1,5 +1,5 @@
 import { arrivalIsDue, deliverArrivalOnce } from "./preferences";
-import { isStaleFcmToken, safeFcmPath } from "./fcm";
+import { buildFcmMessage, isStaleFcmToken } from "./fcm";
 import { alertNotificationsDue } from "@/lib/admin/presentation";
 
 export interface PushNote { title: string; body: string; url?: string; tag?: string }
@@ -32,19 +32,7 @@ async function pushOne(sb: any, s: SubRow, note: PushNote): Promise<boolean> {
         "X-Connection-Api-Key": connectionKey,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        message: {
-          token: s.token,
-          // Data-only messages are displayed by firebase-messaging-sw.js, including a safe same-origin destination.
-          data: {
-            title: note.title,
-            body: note.body,
-            path: safeFcmPath(note.url),
-            tag: note.tag || "",
-          },
-          webpush: { headers: { TTL: "600", Urgency: "high" } },
-        },
-      }),
+      body: JSON.stringify(buildFcmMessage(s.token, note)),
       signal: AbortSignal.timeout(10000),
     });
     const responseBody = await res.text();
