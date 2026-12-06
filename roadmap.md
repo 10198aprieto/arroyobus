@@ -6,4 +6,5 @@
 - [x] Integrar google-services.json con el paquete com.arroyobus y el mismo proyecto Firebase de la web.
 - [x] Verificar la sincronización independiente y las 27 pruebas del proyecto.
 - [x] Compilar y verificar la firma de una APK de prueba; empaquetar el proyecto con una guía.
+- [x] Generar una segunda APK para Android 15 con empaquetado y firma revalidados; queda por confirmar su instalación en el teléfono.
 - [ ] Comprobar la recepción de una notificación remota real en un teléfono Android (requiere instalar la APK y activar las notificaciones en ese dispositivo).
