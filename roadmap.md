@@ -9,3 +9,4 @@
 - [x] Generar una segunda APK para Android 15 con empaquetado y firma revalidados; queda por confirmar su instalación en el teléfono.
 - [x] Cambiar a com.android.arroyobusproyectoindependiente con el nuevo google-services.json.
 - [ ] Comprobar la recepción de una notificación remota real en un teléfono Android (requiere instalar la APK y activar las notificaciones en ese dispositivo).
+- [ ] Confirmar que la APK generada por Gradle (ArroyoBus_prueba_v3.apk, paquete com.android.arroyobusproyectoindependiente) se instala en el teléfono de Mateo; en Android Studio hace falta la API 37 del SDK.
