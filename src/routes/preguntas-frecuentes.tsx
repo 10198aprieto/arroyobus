@@ -10,7 +10,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "¿Es ArroyoBus la web oficial del Ayuntamiento o del operador?", a: "No. ArroyoBus es un proyecto independiente que reúne y presenta datos públicos del servicio. Para reclamaciones oficiales dirígete al Ayuntamiento o al operador." },
   { q: "¿Cómo recibo un aviso cuando llega mi bus?", a: "Activa las notificaciones en la portada y añade tus paradas (hasta 20). También puedes usar el bot de Telegram o preguntar a Alexa." },
   { q: "¿Puedo usar los datos en mi propia aplicación?", a: "Sí. ArroyoBus publica los horarios en GTFS y las posiciones en tiempo real en GTFS-RT, formatos estándar abiertos." },
-  { q: "¿Hay app para Android?", a: "Sí, ArroyoBus tiene una aplicación Android que muestra la misma información que la web y recibe las mismas notificaciones." },
+  { q: "¿Hay app para Android?", a: "Sí, estamos trabajando para que ArroyoBus (proyecto independiente) tenga una aplicación Android que muestre la misma información que la web y reciba las mismas notificaciones." },
   { q: "He visto un error en una parada o un horario, ¿qué hago?", a: "Escríbenos desde la página de contacto indicando la parada y lo que has visto. Revisamos cada mensaje." },
 ];
 
