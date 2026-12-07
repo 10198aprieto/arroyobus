@@ -42,6 +42,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "apple-mobile-web-app-title", content: "ArroyoBUS" },
+      { name: "google-adsense-account", content: "ca-pub-7982425877279613" },
       { name: "google-site-verification", content: "cS_rG7SsHrlvv4jHeuOtAE0YF70QWplwNVSxG4mm61I" },
       { name: "google-site-verification", content: "I3Qs2GlD_AyyaxA5PH72S9eQHW49XXQqbHmCIUayyZU" },
       { title: "ArroyoBus — Autobuses en tiempo real" },
