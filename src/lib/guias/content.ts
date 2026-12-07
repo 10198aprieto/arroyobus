@@ -68,7 +68,7 @@ export const GUIDES: Guide[] = [
     title: "El Búho: autobús nocturno entre Valladolid y Arroyo",
     summary: "Cuándo funciona, dónde se coge y consejos para volver de noche.",
     sections: [
-      { h: "Qué es", p: ["El Búho es la línea nocturna que une Plaza Poniente, en el centro de Valladolid, con Arroyo de la Encomienda. Funciona las noches de sábado y de domingos y festivos, cuando el resto de líneas ya ha terminado."] },
+      { h: "Qué es", p: ["El Búho es la línea nocturna que une Plaza Poniente, en el centro de Valladolid, con Arroyo de la Encomienda. Funciona las noches de viernes y sábados, cuando el resto de líneas ya ha terminado."] },
       { h: "Horarios", p: ["Los horarios exactos de cada parada están en su ficha y en la página de la línea. Como hay pocos viajes por noche, conviene mirarlos antes de salir y llegar a la parada con unos minutos de margen."] },
       { h: "Consejos", p: [], list: [
         "Activa las notificaciones de llegada para tu parada: te avisaremos cuando el bus esté cerca.",
