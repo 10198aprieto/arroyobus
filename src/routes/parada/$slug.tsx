@@ -5,6 +5,11 @@ import stopsData from "@/data/stops.json";
 import { stopIdForSlug, slugForStop } from "@/data/stop-slugs";
 import StopSanAntonioNotice from "@/components/StopSanAntonioNotice";
 import StopScheduleViewer from "@/components/StopScheduleViewer";
+import stopContext from "@/data/stop-context.json";
+import { ROUTES } from "@/data/routes";
+
+interface StopCtx { places: { name: string; kind: string; m: number }[]; nearStops: { id: string; m: number }[]; routes: string[]; headsigns: string[] }
+const CONTEXT = stopContext as Record<string, StopCtx>;
 
 interface Stop { id: string; name: string; desc: string; lat: number; lon: number }
 const stops = stopsData as Stop[];
@@ -167,12 +172,70 @@ function ParadaPage() {
 
         <StopScheduleViewer stopId={stop.id} />
 
+        <StopAbout stop={stop} />
+
         <p className="text-xs text-muted-foreground text-center pb-6">
           Coordenadas: <code>{stop.lat.toFixed(5)}, {stop.lon.toFixed(5)}</code> ·{" "}
           <Link to="/app" className="underline">Ver todas las paradas</Link>
         </p>
       </main>
     </div>
+  );
+}
+
+function StopAbout({ stop }: { stop: Stop }) {
+  const ctx = CONTEXT[stop.id];
+  if (!ctx) return null;
+  const lines = ctx.routes.map((r) => ROUTES.find((x) => x.id === r)).filter((x): x is (typeof ROUTES)[number] => !!x);
+  const dest = (r: string) => ctx.headsigns.filter((h) => h.startsWith(`${r}|`)).map((h) => h.slice(r.length + 1));
+  return (
+    <section className="rounded-xl border border-border bg-card p-4 space-y-5 text-sm leading-relaxed">
+      <div>
+        <h2 className="text-base font-semibold mb-1">Sobre la parada {stop.name}</h2>
+        <p className="text-muted-foreground">
+          La parada {stop.id} está en {stop.desc}.{" "}
+          {lines.length > 0 ? `Paran aquí ${lines.length === 1 ? "la" : "las"} ${lines.map((l) => l.name).join(", ")}.` : "Consulta las líneas que paran aquí en el horario."}
+          {ctx.places[0] ? ` Es la parada de referencia para ir a ${ctx.places.slice(0, 2).map((p) => p.name).join(" y ")}.` : ""}
+        </p>
+      </div>
+      {lines.length > 0 && (
+        <div>
+          <h3 className="font-semibold mb-2">Líneas y destinos</h3>
+          <ul className="space-y-1.5">
+            {lines.map((l) => (
+              <li key={l.id} className="flex items-start gap-2">
+                <span className="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0" style={{ background: l.color }} aria-hidden />
+                <span><Link to="/linea/$id" params={{ id: l.id }} className="font-medium underline">{l.name}</Link> — hacia {dest(l.id).join(" o ") || l.desc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {ctx.places.length > 0 && (
+        <div>
+          <h3 className="font-semibold mb-2">Qué hay cerca</h3>
+          <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-1">
+            {ctx.places.map((p) => (
+              <li key={p.name} className="min-w-0"><span className="font-medium">{p.name}</span> <span className="text-muted-foreground">· {p.kind} · {p.m} m</span></li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11px] text-muted-foreground">Distancias en línea recta. Lugares de © colaboradores de OpenStreetMap.</p>
+        </div>
+      )}
+      {ctx.nearStops.length > 0 && (
+        <div>
+          <h3 className="font-semibold mb-2">Paradas cercanas</h3>
+          <ul className="space-y-1">
+            {ctx.nearStops.map((n) => {
+              const o = stops.find((x) => x.id === n.id);
+              const slug = slugForStop(n.id);
+              if (!o || !slug) return null;
+              return <li key={n.id}><Link to="/parada/$slug" params={{ slug }} className="underline">{o.name}</Link> <span className="text-muted-foreground">· {n.m} m</span></li>;
+            })}
+          </ul>
+        </div>
+      )}
+    </section>
   );
 }
 

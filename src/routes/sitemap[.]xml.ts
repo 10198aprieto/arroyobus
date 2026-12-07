@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { STOP_SLUGS } from "@/data/stop-slugs";
+import { GUIDES } from "@/lib/guias/content";
+import { ROUTES } from "@/data/routes";
 
 const BASE_URL = "https://arroyobus.net";
 
@@ -22,6 +24,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/buses", changefreq: "daily", priority: "0.7" },
           { path: "/paradas", changefreq: "weekly", priority: "0.7" },
           { path: "/asistentes", changefreq: "monthly", priority: "0.6" },
+          { path: "/guias", changefreq: "weekly", priority: "0.8" },
+          ...GUIDES.map((g) => ({ path: `/guias/${g.slug}`, changefreq: "monthly" as const, priority: "0.7" })),
+          { path: "/lineas", changefreq: "weekly", priority: "0.8" },
+          ...ROUTES.map((r) => ({ path: `/linea/${r.id}`, changefreq: "weekly" as const, priority: "0.7" })),
+          { path: "/preguntas-frecuentes", changefreq: "monthly", priority: "0.6" },
+          { path: "/sobre-nosotros", changefreq: "yearly", priority: "0.5" },
           { path: "/contacto", changefreq: "yearly", priority: "0.5" },
           { path: "/aviso-legal", changefreq: "yearly", priority: "0.3" },
           { path: "/politica-privacidad", changefreq: "yearly", priority: "0.3" },

@@ -17,16 +17,22 @@ import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as AvisosRouteImport } from './routes/avisos'
 import { Route as BusesRouteImport } from './routes/buses'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as LineasRouteImport } from './routes/lineas'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ParadasRouteImport } from './routes/paradas'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaPrivacidadRouteImport } from './routes/politica-privacidad'
+import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreNosotrosRouteImport } from './routes/sobre-nosotros'
 import { Route as WatchRouteImport } from './routes/watch'
 import { Route as Wrapped2026RouteImport } from './routes/wrapped-2026'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AvisosSanAntonioRouteImport } from './routes/avisos.san-antonio'
+import { Route as GuiasIndexRouteImport } from './routes/guias/index'
+import { Route as GuiasSlugRouteImport } from './routes/guias/$slug'
+import { Route as LineaIdRouteImport } from './routes/linea.$id'
 import { Route as ParadaSlugRouteImport } from './routes/parada/$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as ApiBusesIndexRouteImport } from './routes/api/buses/index'
@@ -84,6 +90,11 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LineasRoute = LineasRouteImport.update({
+  id: '/lineas',
+  path: '/lineas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
@@ -104,9 +115,19 @@ const PoliticaPrivacidadRoute = PoliticaPrivacidadRouteImport.update({
   path: '/politica-privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
+  id: '/preguntas-frecuentes',
+  path: '/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreNosotrosRoute = SobreNosotrosRouteImport.update({
+  id: '/sobre-nosotros',
+  path: '/sobre-nosotros',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WatchRoute = WatchRouteImport.update({
@@ -135,6 +156,21 @@ const AvisosSanAntonioRoute = AvisosSanAntonioRouteImport.update({
   id: '/san-antonio',
   path: '/san-antonio',
   getParentRoute: () => AvisosRoute,
+} as any)
+const GuiasIndexRoute = GuiasIndexRouteImport.update({
+  id: '/guias/',
+  path: '/guias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasSlugRoute = GuiasSlugRouteImport.update({
+  id: '/guias/$slug',
+  path: '/guias/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LineaIdRoute = LineaIdRouteImport.update({
+  id: '/linea/$id',
+  path: '/linea/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ParadaSlugRoute = ParadaSlugRouteImport.update({
   id: '/parada/$slug',
@@ -232,17 +268,23 @@ export interface FileRoutesByFullPath {
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
   '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
   '/paradas': typeof ParadasRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
   '/watch': typeof WatchRoute
   '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$id': typeof LineaIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
+  '/guias/': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
@@ -268,17 +310,23 @@ export interface FileRoutesByTo {
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
   '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
   '/paradas': typeof ParadasRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
   '/watch': typeof WatchRoute
   '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$id': typeof LineaIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
+  '/guias': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
@@ -305,17 +353,23 @@ export interface FileRoutesById {
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
   '/contacto': typeof ContactoRoute
+  '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
   '/paradas': typeof ParadasRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre-nosotros': typeof SobreNosotrosRoute
   '/watch': typeof WatchRoute
   '/wrapped-2026': typeof Wrapped2026Route
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/avisos/san-antonio': typeof AvisosSanAntonioRoute
+  '/guias/$slug': typeof GuiasSlugRoute
+  '/linea/$id': typeof LineaIdRoute
   '/parada/$slug': typeof ParadaSlugRoute
+  '/guias/': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
@@ -343,17 +397,23 @@ export interface FileRouteTypes {
     | '/avisos'
     | '/buses'
     | '/contacto'
+    | '/lineas'
     | '/mcp'
     | '/paradas'
     | '/politica-cookies'
     | '/politica-privacidad'
+    | '/preguntas-frecuentes'
     | '/sitemap.xml'
+    | '/sobre-nosotros'
     | '/watch'
     | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
+    | '/guias/$slug'
+    | '/linea/$id'
     | '/parada/$slug'
+    | '/guias/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
@@ -379,17 +439,23 @@ export interface FileRouteTypes {
     | '/avisos'
     | '/buses'
     | '/contacto'
+    | '/lineas'
     | '/mcp'
     | '/paradas'
     | '/politica-cookies'
     | '/politica-privacidad'
+    | '/preguntas-frecuentes'
     | '/sitemap.xml'
+    | '/sobre-nosotros'
     | '/watch'
     | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
+    | '/guias/$slug'
+    | '/linea/$id'
     | '/parada/$slug'
+    | '/guias'
     | '/.mcp/invoke-tool/$tool'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
@@ -415,17 +481,23 @@ export interface FileRouteTypes {
     | '/avisos'
     | '/buses'
     | '/contacto'
+    | '/lineas'
     | '/mcp'
     | '/paradas'
     | '/politica-cookies'
     | '/politica-privacidad'
+    | '/preguntas-frecuentes'
     | '/sitemap.xml'
+    | '/sobre-nosotros'
     | '/watch'
     | '/wrapped-2026'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/avisos/san-antonio'
+    | '/guias/$slug'
+    | '/linea/$id'
     | '/parada/$slug'
+    | '/guias/'
     | '/.mcp/invoke-tool/$tool'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
@@ -452,16 +524,22 @@ export interface RootRouteChildren {
   AvisosRoute: typeof AvisosRouteWithChildren
   BusesRoute: typeof BusesRoute
   ContactoRoute: typeof ContactoRoute
+  LineasRoute: typeof LineasRoute
   McpRoute: typeof McpRoute
   ParadasRoute: typeof ParadasRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PoliticaPrivacidadRoute: typeof PoliticaPrivacidadRoute
+  PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SobreNosotrosRoute: typeof SobreNosotrosRoute
   WatchRoute: typeof WatchRoute
   Wrapped2026Route: typeof Wrapped2026Route
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  GuiasSlugRoute: typeof GuiasSlugRoute
+  LineaIdRoute: typeof LineaIdRoute
   ParadaSlugRoute: typeof ParadaSlugRoute
+  GuiasIndexRoute: typeof GuiasIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiBusesVehicleIdRoute: typeof ApiBusesVehicleIdRoute
   ApiGtfsRtServiceAlertsRoute: typeof ApiGtfsRtServiceAlertsRoute
@@ -537,6 +615,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lineas': {
+      id: '/lineas'
+      path: '/lineas'
+      fullPath: '/lineas'
+      preLoaderRoute: typeof LineasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mcp': {
       id: '/mcp'
       path: '/mcp'
@@ -565,11 +650,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliticaPrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preguntas-frecuentes': {
+      id: '/preguntas-frecuentes'
+      path: '/preguntas-frecuentes'
+      fullPath: '/preguntas-frecuentes'
+      preLoaderRoute: typeof PreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-nosotros': {
+      id: '/sobre-nosotros'
+      path: '/sobre-nosotros'
+      fullPath: '/sobre-nosotros'
+      preLoaderRoute: typeof SobreNosotrosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/watch': {
@@ -606,6 +705,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/avisos/san-antonio'
       preLoaderRoute: typeof AvisosSanAntonioRouteImport
       parentRoute: typeof AvisosRoute
+    }
+    '/guias/': {
+      id: '/guias/'
+      path: '/guias'
+      fullPath: '/guias/'
+      preLoaderRoute: typeof GuiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/$slug': {
+      id: '/guias/$slug'
+      path: '/guias/$slug'
+      fullPath: '/guias/$slug'
+      preLoaderRoute: typeof GuiasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/linea/$id': {
+      id: '/linea/$id'
+      path: '/linea/$id'
+      fullPath: '/linea/$id'
+      preLoaderRoute: typeof LineaIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/parada/$slug': {
       id: '/parada/$slug'
@@ -742,17 +862,23 @@ const rootRouteChildren: RootRouteChildren = {
   AvisosRoute: AvisosRouteWithChildren,
   BusesRoute: BusesRoute,
   ContactoRoute: ContactoRoute,
+  LineasRoute: LineasRoute,
   McpRoute: McpRoute,
   ParadasRoute: ParadasRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PoliticaPrivacidadRoute: PoliticaPrivacidadRoute,
+  PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SobreNosotrosRoute: SobreNosotrosRoute,
   WatchRoute: WatchRoute,
   Wrapped2026Route: Wrapped2026Route,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  GuiasSlugRoute: GuiasSlugRoute,
+  LineaIdRoute: LineaIdRoute,
   ParadaSlugRoute: ParadaSlugRoute,
+  GuiasIndexRoute: GuiasIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiBusesVehicleIdRoute: ApiBusesVehicleIdRoute,
   ApiGtfsRtServiceAlertsRoute: ApiGtfsRtServiceAlertsRoute,

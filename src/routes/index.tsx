@@ -386,6 +386,13 @@ function Index() {
         </section>
 
         <footer className="pt-8 pb-12 text-center text-xs text-muted-foreground space-y-1 border-t border-border">
+          <nav aria-label="Información" className="flex flex-wrap justify-center gap-x-4 gap-y-1 pb-3 text-sm font-medium text-foreground">
+            <Link to="/guias" className="hover:underline">Guías</Link>
+            <Link to="/lineas" className="hover:underline">Líneas</Link>
+            <Link to="/paradas" className="hover:underline">Paradas</Link>
+            <Link to="/preguntas-frecuentes" className="hover:underline">Preguntas frecuentes</Link>
+            <Link to="/sobre-nosotros" className="hover:underline">Sobre ArroyoBus</Link>
+          </nav>
           <p>Datos obtenidos de la API pública de ActioSAE · ArroyoBus · Arroyo de la Encomienda</p>
           <p>
             Datos de AUVASA obtenidos del repositorio{" "}
