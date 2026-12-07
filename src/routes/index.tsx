@@ -1,7 +1,7 @@
 import WrappedPromo from "@/components/wrapped/WrappedPromo";
 import SocialBanners from "@/components/SocialBanners";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Bus, MapPin, ExternalLink, Smartphone, Send, Mail, Code2, Activity, Radio, HelpCircle, AlertTriangle, ShieldCheck } from "lucide-react";
+import { Bus, MapPin, ExternalLink, Smartphone, Send, Mail, Code2, Activity, Radio, HelpCircle, AlertTriangle, ShieldCheck, BookOpen, Info, Route as RouteIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NoRealtimeNotice } from "@/components/NoRealtimeNotice";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -216,6 +216,31 @@ function Index() {
         <section aria-label="Estadísticas en tiempo real" className="-mt-20 sm:-mt-24 relative z-10">
           <LiveStats />
         </section>
+
+        {/* Menú de contenido */}
+        <nav aria-label="Contenido de ArroyoBus" className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-3 -mt-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+            <span className="flex-shrink-0 pr-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Contenido</span>
+            <Link to="/guias" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+              <BookOpen className="w-4 h-4" aria-hidden="true" /> Guías
+            </Link>
+            <Link to="/lineas" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+              <RouteIcon className="w-4 h-4" aria-hidden="true" /> Líneas
+            </Link>
+            <Link to="/paradas" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+              <MapPin className="w-4 h-4" aria-hidden="true" /> Paradas
+            </Link>
+            <Link to="/preguntas-frecuentes" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+              <HelpCircle className="w-4 h-4" aria-hidden="true" /> Preguntas frecuentes
+            </Link>
+            <Link to="/sobre-nosotros" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+              <Info className="w-4 h-4" aria-hidden="true" /> Sobre ArroyoBus
+            </Link>
+            <Link to="/avisos" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-amber-500/15 px-3.5 py-2 text-sm font-semibold text-amber-700 transition-colors hover:bg-amber-500/25 dark:text-amber-300">
+              <AlertTriangle className="w-4 h-4" aria-hidden="true" /> Avisos
+            </Link>
+          </div>
+        </nav>
 
         {/* Mapa */}
         <section id="mapa" aria-labelledby="mapa-title" className="space-y-3">
