@@ -14,11 +14,11 @@ export const GUIDES: Guide[] = [
         "Arroyo de la Encomienda no es un núcleo compacto: La Vega, La Flecha, Sotoverde, el casco antiguo y la zona comercial de Río Shopping están separados por avenidas y rotondas. Por eso el autobús urbano no da una vuelta única, sino que se organiza en varias líneas que conectan cada barrio con Valladolid.",
         "Todas las líneas comparten flota: el mismo autobús puede hacer un viaje de la Línea Roja y el siguiente de la Azul. Por eso, cuando consultas una parada en ArroyoBus, verás el número de vehículo y la línea que está haciendo en ese momento.",
       ]},
-      { h: "Las líneas", p: ["Cada línea tiene su color, el mismo que verás en el mapa y en los paneles de llegada:"], list: [
-        "Línea Azul: Valladolid · La Vega · Sotoverde. Sale de la Estación de Autobuses de Valladolid y llega hasta el Centro Comercial Río Shopping.",
-        "Línea Roja: Valladolid · La Flecha · Sotoverde. Mismo origen y destino que la Azul, pero pasando por La Flecha.",
+      { h: "Las líneas", p: ['Cada línea tiene su color, el mismo que verás en el mapa y en "los paneles de llegada":'], list: [
+        "Línea Azul: Valladolid · La Vega · Sotoverde. Sale de la Estación de Autobuses de Valladolid, pasa por Vega Mahía, Vega de la Encomienda, Arroyo, Las Lomas, Sotoverde, RÍO Shopping, Doña Juana, Aranzana, La Flecha, y acaba en la Estación de Autobuses de Valladolid.",
+        "Línea Roja: Valladolid · La Flecha · Sotoverde. Sentido contrario a la Línea Azul: Sale de la Estación de Autobuses de Valladolid, pasa por La Flecha, Aranzana, Doña Juana, RÍO Shopping, Sotoverde, Las Lomas, Arroyo, Vega de la Encomienda, Vega Mahía, y acaba en la Estación de Autobuses de Valladolid.",
         "Línea Verde: une Arroyo con la zona de universidades de Valladolid.",
-        "Búho: servicio nocturno entre Plaza Poniente (Valladolid) y Arroyo, las noches de fin de semana.",
+        "Búho: servicio nocturno entre Plaza Poniente (Valladolid) y Arroyo, las noches de fin de semana. Hace el mismo recorrido de la Línea Roja.",
       ]},
       { h: "Cómo saber qué línea te conviene", p: [
         "Lo más rápido es abrir la ficha de la parada más cercana a tu casa: ahí aparecen las líneas que paran en ella y sus destinos. Si no sabes cuál es tu parada, el listado de paradas te muestra la que tienes más cerca usando la ubicación del móvil.",
