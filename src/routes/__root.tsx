@@ -42,6 +42,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "apple-mobile-web-app-title", content: "ArroyoBUS" },
+      { name: "application-name", content: "ArroyoBUS - proyecto independiente hecho con 💚" },
       { name: "google-adsense-account", content: "ca-pub-7982425877279613" },
       { name: "google-site-verification", content: "cS_rG7SsHrlvv4jHeuOtAE0YF70QWplwNVSxG4mm61I" },
       { name: "google-site-verification", content: "I3Qs2GlD_AyyaxA5PH72S9eQHW49XXQqbHmCIUayyZU" },
@@ -51,10 +52,10 @@ export const Route = createRootRoute({
       { property: "og:title", content: "ArroyoBus — Autobuses en tiempo real" },
       { property: "og:description", content: "ArroyoBus — sigue en tiempo real los autobuses de Arroyo de la Encomienda. Llegadas, posiciones GPS y tu tarjeta Buscyl en el bolsillo." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "ArroyoBus" },
+      { property: "og:site_name", content: "ArroyoBUS - proyecto independiente hecho con 💚" },
       { property: "og:locale", content: "es_ES" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@arroyobusapp" },
       { name: "twitter:title", content: "ArroyoBus — Autobuses en tiempo real" },
       { name: "twitter:description", content: "ArroyoBus — sigue en tiempo real los autobuses de Arroyo de la Encomienda. Llegadas, posiciones GPS y tu tarjeta Buscyl en el bolsillo." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/q96k7LEcw9b6oVavZiCePAkLYvu1/social-images/social-1779626093161-Sigue_en_tiempo_real_los_autobuses_de_Arroyo_de_Encomnienda_Llegadas,_positiones_GPS_y_tu_tarjeta_Buscyl_en_la_bosbilio._(1).webp" },
@@ -83,7 +84,8 @@ const JSON_LD = JSON.stringify({
           "@graph": [
             {
               "@type": "WebSite",
-              name: "ArroyoBus",
+              name: "ArroyoBUS - proyecto independiente hecho con 💚",
+              alternateName: "ArroyoBus",
               url: "https://arroyobus.lovable.app",
               inLanguage: "es-ES",
               description:
@@ -91,7 +93,8 @@ const JSON_LD = JSON.stringify({
             },
             {
               "@type": "Organization",
-              name: "ArroyoBus",
+              name: "ArroyoBUS - proyecto independiente hecho con 💚",
+              alternateName: "ArroyoBus",
               url: "https://arroyobus.lovable.app",
               description:
                 "Proyecto independiente que publica datos abiertos del transporte urbano de Arroyo de la Encomienda (Valladolid).",
