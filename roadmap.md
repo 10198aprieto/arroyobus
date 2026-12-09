@@ -7,6 +7,7 @@
 - [x] Configurar correo gestionado, aviso al propietario y confirmación al visitante sin duplicados ni falsas confirmaciones.
 - [x] Verificar una respuesta real, recuperación del historial, derivación automática y registro del formulario en la base de datos, con móvil sin desbordamiento.
 - [ ] Verificar entrega real de correos (bloqueado por la verificación DNS de notify.arroyobus.net).
+- [ ] Mostrar exactamente hola@arroyobus.net como remitente (requiere activar la opción de mostrar el dominio raíz en la configuración del dominio de correo; no disponible mediante las herramientas actuales).
 
 ## Android
 - [x] Configurar Capacitor para cargar la web publicada en arroyobus.net.
