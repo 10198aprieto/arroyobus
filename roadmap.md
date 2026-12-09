@@ -4,9 +4,9 @@
 - [x] Crear una única conversación en la cuenta con AI Gateway y fuentes de ArroyoBus.
 - [x] Derivar dudas no resueltas a hola@arroyobus.net o +34644869070, recogiendo nombre y correo con consentimiento.
 - [x] Guardar consultas pendientes y mostrarlas en Administración → Consultas.
-- [ ] Enviar aviso al propietario y confirmación al visitante (requiere configurar el dominio de correo).
+- [x] Configurar correo gestionado, aviso al propietario y confirmación al visitante sin duplicados ni falsas confirmaciones.
 - [x] Verificar una respuesta real, recuperación del historial, derivación automática y registro del formulario en la base de datos, con móvil sin desbordamiento.
-- [ ] Verificar entrega de correos (pendiente de configurar el dominio y activar los envíos).
+- [ ] Verificar entrega real de correos (bloqueado por la verificación DNS de notify.arroyobus.net).
 
 ## Android
 - [x] Configurar Capacitor para cargar la web publicada en arroyobus.net.
