@@ -1,4 +1,13 @@
 # Aplicación Android de ArroyoBus
+
+## Asistente de consultas
+- [x] Crear una única conversación en la cuenta con AI Gateway y fuentes de ArroyoBus.
+- [x] Derivar dudas no resueltas a hola@arroyobus.net o +34644869070, recogiendo nombre y correo con consentimiento.
+- [x] Guardar consultas pendientes y mostrarlas en Administración → Consultas.
+- [ ] Enviar aviso al propietario y confirmación al visitante (requiere configurar el dominio de correo).
+- [ ] Verificar respuestas, derivación y entrega de correos de extremo a extremo.
+
+## Android
 - [x] Configurar Capacitor para cargar la web publicada en arroyobus.net.
 - [x] Crear el proyecto Android Studio con icono, pantalla de inicio y permisos de ubicación.
 - [x] Gestionar botón Atrás, enlaces externos y apertura de avisos.

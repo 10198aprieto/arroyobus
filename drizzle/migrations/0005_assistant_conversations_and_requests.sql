@@ -1,0 +1,11 @@
+CREATE TABLE public.assistant_conversations (user_id uuid PRIMARY KEY, messages jsonb NOT NULL DEFAULT '[]'::jsonb, busy boolean NOT NULL DEFAULT false, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.assistant_conversations TO authenticated;
+GRANT ALL ON public.assistant_conversations TO service_role;
+ALTER TABLE public.assistant_conversations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own assistant conversation" ON public.assistant_conversations FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE TABLE public.assistant_requests (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, name text NOT NULL, email text NOT NULL, question text NOT NULL, request_key uuid NOT NULL UNIQUE, status text NOT NULL DEFAULT 'pending', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT ON public.assistant_requests TO authenticated;
+GRANT ALL ON public.assistant_requests TO service_role;
+ALTER TABLE public.assistant_requests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own assistant requests" ON public.assistant_requests FOR SELECT TO authenticated USING (auth.uid() = user_id);
+CREATE POLICY "Submit own assistant request" ON public.assistant_requests FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);

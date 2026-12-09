@@ -9,6 +9,8 @@ export const Route = createFileRoute("/politica-privacidad")({
       { name: "description", content: "Política de privacidad y protección de datos de ArroyoBus conforme al RGPD y la LOPDGDD." },
       { property: "og:title", content: "Política de Privacidad — ArroyoBus" },
       { property: "og:description", content: "Información sobre el tratamiento de datos personales en ArroyoBus." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
@@ -124,6 +126,7 @@ function PoliticaPrivacidad() {
                 (nombre, correo electrónico y mensaje), proporcionados voluntariamente por el
                 usuario para responder a su consulta.
               </li>
+              <li><strong className="text-foreground">Asistente de ArroyoBus:</strong> al iniciar sesión se conserva una conversación privada vinculada a tu cuenta. Las preguntas, respuestas y resultados de consulta se procesan mediante Lovable AI Gateway para responder sobre transporte; no incluyas información sensible. Si solicitas seguimiento, se guardan tu nombre, correo y consulta con tu consentimiento, accesibles al equipo para responderte. No se utilizan para publicidad. Puedes solicitar acceso o eliminación escribiendo a <a href="mailto:hola@arroyobus.net" className="text-primary underline">hola@arroyobus.net</a>; se conservan únicamente mientras sean necesarios para estas finalidades.</li>
             </ul>
           </section>
 

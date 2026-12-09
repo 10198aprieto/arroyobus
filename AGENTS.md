@@ -1,5 +1,9 @@
 # Project architecture rules
 
+- Keep the assistant's single account-owned UIMessage conversation in assistant_conversations; validate bearer identity in streaming handlers and retain full history so private chats cannot cross accounts.
+- Assistant follow-up requests are explicitly consented records in assistant_requests, visible through the existing admin authorization; add automatic email sends only after a sender domain is configured so confirmation claims reflect actual delivery.
+- Use AI Elements for the assistant transcript/composer/tool cards and adapt Gateway Responses events server-side; persist completed replies once and never automatically replay uncertain inference.
+
 - Use keyless OpenStreetMap raster tiles for the Leaflet basemap; CARTO requires credentials and otherwise renders API-key warning tiles.
 - Resolve bus street names through a public server function only when a vehicle popup is open; cache and serialize Nominatim lookups to respect provider usage limits without delaying GPS refreshes.
 

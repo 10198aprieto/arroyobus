@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AsistenteRouteImport } from './routes/asistente'
 import { Route as AsistentesRouteImport } from './routes/asistentes'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as AvisosRouteImport } from './routes/avisos'
@@ -35,6 +36,7 @@ import { Route as GuiasSlugRouteImport } from './routes/guias/$slug'
 import { Route as LineaIdRouteImport } from './routes/linea.$id'
 import { Route as ParadaSlugRouteImport } from './routes/parada/$slug'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as ApiAssistantChatRouteImport } from './routes/api/assistant/chat'
 import { Route as ApiBusesIndexRouteImport } from './routes/api/buses/index'
 import { Route as ApiBusesVehicleIdRouteImport } from './routes/api/buses/$vehicleId'
 import { Route as ApiGtfsRtServiceAlertsRouteImport } from './routes/api/gtfs-rt/service-alerts'
@@ -63,6 +65,11 @@ const AdminRoute = AdminRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AsistenteRoute = AsistenteRouteImport.update({
+  id: '/asistente',
+  path: '/asistente',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AsistentesRoute = AsistentesRouteImport.update({
@@ -183,6 +190,11 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAssistantChatRoute = ApiAssistantChatRouteImport.update({
+  id: '/api/assistant/chat',
+  path: '/api/assistant/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiBusesIndexRoute = ApiBusesIndexRouteImport.update({
   id: '/api/buses/',
   path: '/api/buses/',
@@ -263,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRoute
+  '/asistente': typeof AsistenteRoute
   '/asistentes': typeof AsistentesRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
@@ -286,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias/': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/chat': typeof ApiAssistantChatRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
   '/api/gtfs-rt/trip-updates': typeof ApiGtfsRtTripUpdatesRoute
@@ -305,6 +319,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRoute
+  '/asistente': typeof AsistenteRoute
   '/asistentes': typeof AsistentesRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
@@ -328,6 +343,7 @@ export interface FileRoutesByTo {
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/chat': typeof ApiAssistantChatRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
   '/api/gtfs-rt/trip-updates': typeof ApiGtfsRtTripUpdatesRoute
@@ -348,6 +364,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/app': typeof AppRoute
+  '/asistente': typeof AsistenteRoute
   '/asistentes': typeof AsistentesRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
@@ -371,6 +388,7 @@ export interface FileRoutesById {
   '/parada/$slug': typeof ParadaSlugRoute
   '/guias/': typeof GuiasIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/chat': typeof ApiAssistantChatRoute
   '/api/buses/$vehicleId': typeof ApiBusesVehicleIdRoute
   '/api/gtfs-rt/service-alerts': typeof ApiGtfsRtServiceAlertsRoute
   '/api/gtfs-rt/trip-updates': typeof ApiGtfsRtTripUpdatesRoute
@@ -392,6 +410,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/app'
+    | '/asistente'
     | '/asistentes'
     | '/aviso-legal'
     | '/avisos'
@@ -415,6 +434,7 @@ export interface FileRouteTypes {
     | '/parada/$slug'
     | '/guias/'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/chat'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
     | '/api/gtfs-rt/trip-updates'
@@ -434,6 +454,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/app'
+    | '/asistente'
     | '/asistentes'
     | '/aviso-legal'
     | '/avisos'
@@ -457,6 +478,7 @@ export interface FileRouteTypes {
     | '/parada/$slug'
     | '/guias'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/chat'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
     | '/api/gtfs-rt/trip-updates'
@@ -476,6 +498,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/app'
+    | '/asistente'
     | '/asistentes'
     | '/aviso-legal'
     | '/avisos'
@@ -499,6 +522,7 @@ export interface FileRouteTypes {
     | '/parada/$slug'
     | '/guias/'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/chat'
     | '/api/buses/$vehicleId'
     | '/api/gtfs-rt/service-alerts'
     | '/api/gtfs-rt/trip-updates'
@@ -519,6 +543,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   AppRoute: typeof AppRoute
+  AsistenteRoute: typeof AsistenteRoute
   AsistentesRoute: typeof AsistentesRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   AvisosRoute: typeof AvisosRouteWithChildren
@@ -541,6 +566,7 @@ export interface RootRouteChildren {
   ParadaSlugRoute: typeof ParadaSlugRoute
   GuiasIndexRoute: typeof GuiasIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  ApiAssistantChatRoute: typeof ApiAssistantChatRoute
   ApiBusesVehicleIdRoute: typeof ApiBusesVehicleIdRoute
   ApiGtfsRtServiceAlertsRoute: typeof ApiGtfsRtServiceAlertsRoute
   ApiGtfsRtTripUpdatesRoute: typeof ApiGtfsRtTripUpdatesRoute
@@ -578,6 +604,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asistente': {
+      id: '/asistente'
+      path: '/asistente'
+      fullPath: '/asistente'
+      preLoaderRoute: typeof AsistenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/asistentes': {
@@ -741,6 +774,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/assistant/chat': {
+      id: '/api/assistant/chat'
+      path: '/api/assistant/chat'
+      fullPath: '/api/assistant/chat'
+      preLoaderRoute: typeof ApiAssistantChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/buses/': {
       id: '/api/buses/'
       path: '/api/buses'
@@ -857,6 +897,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   AppRoute: AppRoute,
+  AsistenteRoute: AsistenteRoute,
   AsistentesRoute: AsistentesRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   AvisosRoute: AvisosRouteWithChildren,
@@ -880,6 +921,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParadaSlugRoute: ParadaSlugRoute,
   GuiasIndexRoute: GuiasIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  ApiAssistantChatRoute: ApiAssistantChatRoute,
   ApiBusesVehicleIdRoute: ApiBusesVehicleIdRoute,
   ApiGtfsRtServiceAlertsRoute: ApiGtfsRtServiceAlertsRoute,
   ApiGtfsRtTripUpdatesRoute: ApiGtfsRtTripUpdatesRoute,
@@ -900,10 +942,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

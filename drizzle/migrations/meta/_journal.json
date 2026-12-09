@@ -36,6 +36,13 @@
       "when": 1796571936584,
       "tag": "0004_add_firebase_push_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796804193256,
+      "tag": "0005_assistant_conversations_and_requests",
+      "breakpoints": true
     }
   ]
 }

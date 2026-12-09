@@ -1,0 +1,24 @@
+import { useState } from 'react';
+import { useServerFn } from '@tanstack/react-start';
+import { Link } from '@tanstack/react-router';
+import { submitRequest } from '@/lib/assistant/assistant.functions';
+import { requestSchema } from '@/lib/assistant/contracts';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Send } from 'lucide-react';
+export default function ContactRequest({question}:{question:string}){
+ const send=useServerFn(submitRequest);const [name,setName]=useState('');const [email,setEmail]=useState('');const [text,setText]=useState(question);const [consent,setConsent]=useState(false);const [key]=useState(()=>crypto.randomUUID());const [busy,setBusy]=useState(false);const [saved,setSaved]=useState(false);const [error,setError]=useState('');
+ if(saved)return <p role="status" className="border-l-4 border-primary pl-3 text-sm">Consulta guardada para el equipo de ArroyoBus. Aún no se envía confirmación por correo. Si lo prefieres, escribe a hola@arroyobus.net.</p>;
+ return <form aria-label="Consulta para el equipo" className="my-4 space-y-3 border-t border-border pt-4" onSubmit={async e=>{e.preventDefault();setError('');const parsed=requestSchema.safeParse({name,email,question:text,requestKey:key,consent});if(!parsed.success){setError('Completa tu nombre, un correo válido y acepta el uso de tus datos para responder.');return;}setBusy(true);try{await send({data:parsed.data});setSaved(true);}catch{setError('No se ha podido guardar la consulta. Conserva tus datos y vuelve a intentarlo.');}finally{setBusy(false);}}}>
+ <h3 className="font-semibold">Que lo revise el equipo</h3>
+ <label className="block text-sm">Nombre<Input autoComplete="name" value={name} onChange={e=>setName(e.target.value)} required maxLength={120}/></label>
+ <label className="block text-sm">Correo electrónico<Input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required maxLength={254}/></label>
+ <label className="block text-sm">Tu consulta<Textarea value={text} onChange={e=>setText(e.target.value)} required maxLength={4000}/></label>
+ <label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required className="mt-0.5"/>Acepto que ArroyoBus use mi nombre, correo y consulta para responderme, según su política de privacidad.</label>
+ <Link to="/politica-privacidad" className="text-xs text-primary underline">Política de privacidad</Link>
+ <p className="text-xs text-muted-foreground">La consulta quedará guardada. La confirmación automática por correo aún no está disponible.</p>
+ {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}
+ <Button disabled={busy} className="min-h-11" type="submit"><Send/>{busy?'Guardando…':'Enviar consulta al equipo'}</Button>
+ </form>;
+}

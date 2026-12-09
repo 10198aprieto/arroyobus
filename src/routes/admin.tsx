@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import AdminAlerts from "@/components/admin/AdminAlerts";
 import AdminSettings from "@/components/admin/AdminSettings";
 import AdminServices from "@/components/admin/AdminServices";
+import AdminAssistantRequests from "@/components/admin/AdminAssistantRequests";
 import { adminLogin, adminLogout, adminMe } from "@/lib/admin/auth.functions";
 import { sendIncident } from "@/lib/admin/incidents.functions";
 
@@ -83,16 +84,18 @@ function AdminPage() {
       {ready && authed && <>
         {error && <p role="alert" className="mb-5 text-sm text-destructive">{error}</p>}
         <Tabs defaultValue="alerts" className="min-w-0">
-          <TabsList aria-label="Secciones de administración" className="grid h-auto w-full grid-cols-2 gap-1 rounded-md p-1 sm:grid-cols-4">
+          <TabsList aria-label="Secciones de administración" className="grid h-auto w-full grid-cols-2 gap-1 rounded-md p-1 sm:grid-cols-5">
             <TabsTrigger value="alerts" className="min-h-11 gap-2"><AlertTriangle className="size-4" />Avisos</TabsTrigger>
             <TabsTrigger value="messages" className="min-h-11 gap-2"><MessageCircle className="size-4" />Mensajes</TabsTrigger>
             <TabsTrigger value="settings" className="min-h-11 gap-2"><Settings2 className="size-4" />Ajustes</TabsTrigger>
             <TabsTrigger value="services" className="min-h-11 gap-2"><Radio className="size-4" />Servicios</TabsTrigger>
+            <TabsTrigger value="requests" className="min-h-11 gap-2"><MessageCircle className="size-4" />Consultas</TabsTrigger>
           </TabsList>
           <TabsContent value="alerts" forceMount className="pt-5 data-[state=inactive]:hidden"><AdminAlerts /></TabsContent>
           <TabsContent value="messages" forceMount className="pt-7 data-[state=inactive]:hidden"><QuickMessage /></TabsContent>
           <TabsContent value="settings" forceMount className="pt-7 data-[state=inactive]:hidden"><AdminSettings /></TabsContent>
           <TabsContent value="services" forceMount className="pt-7 data-[state=inactive]:hidden"><AdminServices /></TabsContent>
+          <TabsContent value="requests" className="pt-7"><AdminAssistantRequests /></TabsContent>
         </Tabs>
       </>}
     </main>

@@ -9,6 +9,7 @@ import NativeAppBridge from "@/components/NativeAppBridge";
 import FeedbackPopup from "@/components/FeedbackPopup";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import { Analytics } from "@vercel/analytics/react";
+import { AccountProvider } from "@/components/assistant/AccountProvider";
 
 import appCss from "../styles.css?url";
 
@@ -58,8 +59,6 @@ export const Route = createRootRoute({
       { name: "twitter:site", content: "@arroyobusapp" },
       { name: "twitter:title", content: "ArroyoBus — Autobuses en tiempo real" },
       { name: "twitter:description", content: "ArroyoBus — sigue en tiempo real los autobuses de Arroyo de la Encomienda. Llegadas, posiciones GPS y tu tarjeta Buscyl en el bolsillo." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/q96k7LEcw9b6oVavZiCePAkLYvu1/social-images/social-1779626093161-Sigue_en_tiempo_real_los_autobuses_de_Arroyo_de_Encomnienda_Llegadas,_positiones_GPS_y_tu_tarjeta_Buscyl_en_la_bosbilio._(1).webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/q96k7LEcw9b6oVavZiCePAkLYvu1/social-images/social-1779626093161-Sigue_en_tiempo_real_los_autobuses_de_Arroyo_de_Encomnienda_Llegadas,_positiones_GPS_y_tu_tarjeta_Buscyl_en_la_bosbilio._(1).webp" },
     ],
     links: [
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anton&display=swap" },
@@ -135,7 +134,7 @@ function useExternalScripts() {
 function RootComponent() {
   useExternalScripts();
   return (
-    <>
+    <AccountProvider>
       <HolidayBanner />
       <MarqueeBanner />
       <Outlet />
@@ -146,6 +145,6 @@ function RootComponent() {
       <WrappedTracker />
       <NativeAppBridge />
       <Analytics />
-    </>
+    </AccountProvider>
   );
 }

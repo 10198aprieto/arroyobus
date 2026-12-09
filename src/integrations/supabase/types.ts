@@ -116,6 +116,62 @@ export type Database = {
         }
         Relationships: []
       }
+      assistant_conversations: {
+        Row: {
+          busy: boolean
+          messages: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          busy?: boolean
+          messages?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          busy?: boolean
+          messages?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      assistant_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          question: string
+          request_key: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          question: string
+          request_key: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          question?: string
+          request_key?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       fcm_subscriptions: {
         Row: {
           arrival_minutes: number

@@ -221,6 +221,7 @@ function Index() {
         <nav aria-label="Contenido de ArroyoBus" className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-3 -mt-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
             <span className="flex-shrink-0 pr-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Contenido</span>
+            <Button asChild className="min-h-11 shrink-0"><Link to="/asistente"><HelpCircle aria-hidden="true"/>Asistente</Link></Button>
             <Link to="/guias" className="ios-press inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-muted px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10 hover:text-primary">
               <BookOpen className="w-4 h-4" aria-hidden="true" /> Guías
             </Link>

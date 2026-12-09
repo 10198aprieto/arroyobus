@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root { --google-signin-bg: #FFFFFF; --google-signin-border: #747775; --google-signin-text: #1F1F1F; }
+.dark { --google-signin-bg: #131314; --google-signin-border: #8E918F; --google-signin-text: #E3E3E3; }
+.assistant-google { background: var(--google-signin-bg); border-color: var(--google-signin-border); color: var(--google-signin-text); font-size: 14px; font-weight: 500; gap: 10px; padding-inline: 12px; }
+
 /*
  * Design system definition.
  *
