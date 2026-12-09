@@ -5,7 +5,8 @@
 - [x] Derivar dudas no resueltas a hola@arroyobus.net o +34644869070, recogiendo nombre y correo con consentimiento.
 - [x] Guardar consultas pendientes y mostrarlas en Administración → Consultas.
 - [ ] Enviar aviso al propietario y confirmación al visitante (requiere configurar el dominio de correo).
-- [ ] Verificar respuestas, derivación y entrega de correos de extremo a extremo.
+- [x] Verificar una respuesta real, recuperación del historial, derivación automática y registro del formulario en la base de datos, con móvil sin desbordamiento.
+- [ ] Verificar entrega de correos (pendiente de configurar el dominio y activar los envíos).
 
 ## Android
 - [x] Configurar Capacitor para cargar la web publicada en arroyobus.net.

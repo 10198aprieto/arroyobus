@@ -72,7 +72,7 @@ export async function respond(request:Request) {
     } catch(error) {
       if(error instanceof GatewayError) console.error('Assistant Gateway failure',{code:error.code,ids:error.ids,outcome:error.outcome});
       emit({type:'error',message:error instanceof GatewayError && error.httpStatus===402 ? 'El asistente no tiene crédito disponible. Puedes contactar con ArroyoBus.' : 'No se ha podido completar o guardar la respuesta. Tu pregunta permanece guardada; no se ha reenviado automáticamente.'});
-    } finally {const {error}=await client.from('assistant_conversations').update({busy:false}).eq('user_id',userId); if(error) console.error('Assistant lock release failed'); if(connected) try{controller.close();}catch{} }
+    } finally {const {error}=await client.from('assistant_conversations').update({busy:false}).eq('user_id',userId); if(error) console.error('Assistant lock release failed'); if(connected) try{controller.close();}catch{ /* The visitor disconnected after generation completed. */ } }
   }});
   return new Response(body,{headers:{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store'}});
 }
