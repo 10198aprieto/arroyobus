@@ -45,7 +45,7 @@ function PoliticaPrivacidad() {
             <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
               <li><strong className="text-foreground">NIF:</strong> 71572693-M.</li>
               <li><strong className="text-foreground">Dirección:</strong> C/ San Quince, nº 7, Chalet, 47195 — Arroyo de la Encomienda (Valladolid).</li>
-              <li><strong className="text-foreground">Teléfono:</strong> <a href="tel:983182117" className="text-primary underline">983 182 117</a>.</li>
+              <li><strong className="text-foreground">Teléfono:</strong> <a href="tel:+34644869070" className="text-primary underline">644 869 070</a>.</li>
               <li><strong className="text-foreground">Email:</strong> <a href="mailto:arroyobusmaps@gmail.com" className="text-primary underline">arroyobusmaps@gmail.com</a>.</li>
               <li><strong className="text-foreground">Sitios web:</strong> arroyobus.lovable.app y www.arroyobus.net.</li>
               <li><strong className="text-foreground">Contacto adicional:</strong> formulario de <Link to="/contacto" className="text-primary underline">contacto</Link>.</li>
@@ -103,30 +103,30 @@ function PoliticaPrivacidad() {
               recopilan datos personales identificativos por defecto. Únicamente se tratan:
             </p>
             <ul className="list-disc list-inside text-muted-foreground space-y-1">
-              <li>
-                <strong className="text-foreground">Geolocalización del navegador</strong>,
-                solo si el usuario la autoriza expresamente, para ordenar las paradas por
-                cercanía. Esta información se procesa íntegramente en el dispositivo y no se
-                envía a ningún servidor.
-              </li>
-              <li>
-                <strong className="text-foreground">Datos técnicos de navegación</strong>
-                (dirección IP, tipo de navegador, fecha y hora de acceso) en los registros
-                técnicos del servidor, con la única finalidad de garantizar la seguridad y
-                el correcto funcionamiento del servicio.
-              </li>
-              <li>
-                <strong className="text-foreground">Datos del bot de Telegram</strong>
-                (identificador de chat y comandos enviados), únicamente para usuarios que
-                interactúan voluntariamente con <code className="bg-muted px-1 rounded">@arroyobus_bot</code>
-                y necesarios para enviar las alertas solicitadas.
-              </li>
-              <li>
-                <strong className="text-foreground">Datos del formulario de contacto</strong>
-                (nombre, correo electrónico y mensaje), proporcionados voluntariamente por el
-                usuario para responder a su consulta.
-              </li>
-              <li><strong className="text-foreground">Asistente de ArroyoBus:</strong> al iniciar sesión se conserva una conversación privada vinculada a tu cuenta. Las preguntas, respuestas y resultados de consulta se procesan mediante Lovable AI Gateway para responder sobre transporte; no incluyas información sensible. Si solicitas seguimiento, se guardan tu nombre, correo y consulta con tu consentimiento, accesibles al equipo para responderte. No se utilizan para publicidad. Puedes solicitar acceso o eliminación escribiendo a <a href="mailto:hola@arroyobus.net" className="text-primary underline">hola@arroyobus.net</a>; se conservan únicamente mientras sean necesarios para estas finalidades.</li>
+              <li><strong className="text-foreground">Ubicación:</strong> solo si la autorizas en tu navegador o en la app. Sirve para mostrar las paradas cercanas y planificar rutas, y se usa en tu dispositivo. Si envías un aviso de «¿Pasa algo en tu bus?», tu posición se usa en ese momento para comprobar que estás cerca del bus (radio de 1,5 km) y no se guarda junto al aviso.</li>
+              <li><strong className="text-foreground">Avisos de pasajeros:</strong> la categoría, el texto (máx. 300 caracteres) y el bus elegido se publican de forma anónima en la web y en el canal de Telegram, y se borran automáticamente a los 15 minutos.</li>
+              <li><strong className="text-foreground">Notificaciones:</strong> si las activas, guardamos el identificador de notificaciones de tu dispositivo (Firebase Cloud Messaging, de Google) y tus preferencias: avisos, llegadas y hasta 20 paradas vigiladas. Se borran cuando desactivas las notificaciones o el identificador deja de ser válido.</li>
+              <li><strong className="text-foreground">Cuenta y asistente:</strong> si inicias sesión (correo o Google), guardamos tu correo y una única conversación privada vinculada a tu cuenta. Las preguntas se procesan mediante Lovable AI Gateway para responder sobre transporte; no incluyas información sensible. Si pides que te contactemos, guardamos tu nombre, correo y consulta, te enviamos un correo de confirmación y avisamos al equipo en hola@arroyobus.net.</li>
+              <li><strong className="text-foreground">Formulario de contacto y opiniones:</strong> nombre, correo y mensaje que nos envíes voluntariamente, solo para responderte.</li>
+              <li><strong className="text-foreground">Bot de Telegram:</strong> identificador de chat, comandos, favoritos y suscripciones a alertas, si usas el bot voluntariamente. Se eliminan al darte de baja.</li>
+              <li><strong className="text-foreground">Contadores anónimos:</strong> contamos visitas y, para ArroyoBus Wrapped, qué paradas y líneas se consultan, una vez por sesión y sin identificarte.</li>
+              <li><strong className="text-foreground">Datos guardados en tu dispositivo:</strong> favoritos, tarjetas Buscyl, preferencias de panel y notificaciones, tu elección sobre cookies y si has cerrado banners. Se quedan en tu navegador y puedes borrarlos limpiando sus datos.</li>
+              <li><strong className="text-foreground">Calle de un autobús:</strong> al abrir la ficha de un bus en el mapa, nuestro servidor consulta a OpenStreetMap (Nominatim) la calle de la posición del bus. No se envía ningún dato tuyo.</li>
+              <li><strong className="text-foreground">Registros técnicos:</strong> dirección IP, navegador y fecha de acceso en los registros de nuestros proveedores, solo para seguridad y funcionamiento.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">4 bis. Estadísticas, publicidad y servicios de terceros</h2>
+            <p className="text-muted-foreground mb-2"><strong className="text-foreground">Estadísticas de Lovable.</strong> Nuestro proveedor de alojamiento recoge estadísticas de uso que no utilizan cookies, no guardan nada en tu dispositivo, no conservan direcciones IP y no te identifican. Registra las páginas visitadas, de dónde llegas, tu país, navegador, sistema operativo y tipo de dispositivo, cuánto tiempo permaneces, la velocidad de carga, los errores y los clics en botones y enlaces. Registramos los clics y otras acciones de todos los visitantes, salvo que tu navegador envíe una señal Global Privacy Control. Los datos detallados se conservan 90 días y los resúmenes diarios un año. Lovable recoge estos datos por nosotros. <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">La política de privacidad de Lovable</a> explica cómo los trata.</p>
+            <p className="text-muted-foreground mb-2"><strong className="text-foreground">Cookie técnica de alojamiento.</strong> Nuestro proveedor de alojamiento establece una cookie estrictamente necesaria que garantiza que todas las páginas que cargas provienen de la misma versión del sitio. No contiene información sobre ti y caduca en un máximo de 7 días.</p>
+            <ul className="list-disc list-inside text-muted-foreground space-y-1">
+              <li><strong className="text-foreground">Google Analytics:</strong> solo se carga si aceptas las cookies analíticas en el banner, con la IP anonimizada. Lo recibe Google.</li>
+              <li><strong className="text-foreground">Google AdSense:</strong> el script publicitario de Google se carga en las páginas y Google puede usar cookies o identificadores para mostrar y medir anuncios. Más información en <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-primary underline">la política de publicidad de Google</a>.</li>
+              <li><strong className="text-foreground">Vercel Analytics:</strong> en arroyobus.net, Vercel mide visitas de forma agregada.</li>
+              <li><strong className="text-foreground">Recepcionista de voz (Arsys):</strong> el widget de voz se carga desde Arsys; si hablas con él, Arsys procesa la conversación.</li>
+              <li><strong className="text-foreground">Mapas e imágenes:</strong> las teselas del mapa se cargan desde OpenStreetMap y la vista de calle de las paradas desde Google, que reciben tu IP al cargarlas.</li>
+              <li><strong className="text-foreground">Inicio de sesión con Google:</strong> si lo eliges, Google nos comparte tu nombre y correo.</li>
             </ul>
           </section>
 
@@ -185,7 +185,8 @@ function PoliticaPrivacidad() {
             </p>
             <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
               <li><strong className="text-foreground">Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublín 4, Irlanda.</li>
-              <li><strong className="text-foreground">Lovable Labs Incorporated</strong>, Estocolmo, Suecia.</li>
+              <li><strong className="text-foreground">Lovable Labs Incorporated</strong>, Estocolmo, Suecia (alojamiento, base de datos, correo, estadísticas y asistente).</li>
+              <li><strong className="text-foreground">Vercel Inc.</strong> (alojamiento de arroyobus.net) y <strong className="text-foreground">OpenStreetMap Foundation</strong> (mapas y nombres de calles).</li>
               <li><strong className="text-foreground">Telegram FZ-LLC</strong>, Dubái Media City, Dubái, Emiratos Árabes Unidos.</li>
               <li><strong className="text-foreground">Arsys Internet, S.L.U.</strong>, C/ Madre de Dios, 21, 26004 Logroño (La Rioja), España, CIF B85294916.</li>
             </ul>
