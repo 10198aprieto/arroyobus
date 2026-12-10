@@ -32,6 +32,7 @@ export function ContentPage({ kicker, title, intro, children }: { kicker?: strin
         <Link to="/contacto" className="underline">Contacto</Link>
         <Link to="/aviso-legal" className="underline">Aviso legal</Link>
         <Link to="/politica-privacidad" className="underline">Privacidad</Link>
+        <Link to="/condiciones-servicio" className="underline">Condiciones del Servicio</Link>
       </footer>
     </div>
   );

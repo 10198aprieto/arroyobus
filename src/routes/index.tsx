@@ -446,6 +446,10 @@ function Index() {
               Cookies
             </Link>
             {" · "}
+            <Link to="/condiciones-servicio" className="underline hover:text-foreground transition-colors">
+              Condiciones del Servicio
+            </Link>
+            {" · "}
             <a href="https://arroyobus.gitbook.io/ayuda/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground transition-colors">
               Ayuda
             </a>

@@ -34,6 +34,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/aviso-legal", changefreq: "yearly", priority: "0.3" },
           { path: "/politica-privacidad", changefreq: "yearly", priority: "0.3" },
           { path: "/politica-cookies", changefreq: "yearly", priority: "0.3" },
+          { path: "/condiciones-servicio", changefreq: "yearly", priority: "0.3" },
           ...Object.values(STOP_SLUGS).map((slug) => ({
             path: `/parada/${slug}`,
             changefreq: "weekly" as const,
