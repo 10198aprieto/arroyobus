@@ -17,6 +17,7 @@ import { Route as AsistentesRouteImport } from './routes/asistentes'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as AvisosRouteImport } from './routes/avisos'
 import { Route as BusesRouteImport } from './routes/buses'
+import { Route as CondicionesServicioRouteImport } from './routes/condiciones-servicio'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as LineasRouteImport } from './routes/lineas'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -91,6 +92,11 @@ const AvisosRoute = AvisosRouteImport.update({
 const BusesRoute = BusesRouteImport.update({
   id: '/buses',
   path: '/buses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CondicionesServicioRoute = CondicionesServicioRouteImport.update({
+  id: '/condiciones-servicio',
+  path: '/condiciones-servicio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -287,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
   '/contacto': typeof ContactoRoute
   '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
   '/contacto': typeof ContactoRoute
   '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/aviso-legal': typeof AvisoLegalRoute
   '/avisos': typeof AvisosRouteWithChildren
   '/buses': typeof BusesRoute
+  '/condiciones-servicio': typeof CondicionesServicioRoute
   '/contacto': typeof ContactoRoute
   '/lineas': typeof LineasRoute
   '/mcp': typeof McpRoute
@@ -425,6 +434,7 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/avisos'
     | '/buses'
+    | '/condiciones-servicio'
     | '/contacto'
     | '/lineas'
     | '/mcp'
@@ -470,6 +480,7 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/avisos'
     | '/buses'
+    | '/condiciones-servicio'
     | '/contacto'
     | '/lineas'
     | '/mcp'
@@ -515,6 +526,7 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/avisos'
     | '/buses'
+    | '/condiciones-servicio'
     | '/contacto'
     | '/lineas'
     | '/mcp'
@@ -561,6 +573,7 @@ export interface RootRouteChildren {
   AvisoLegalRoute: typeof AvisoLegalRoute
   AvisosRoute: typeof AvisosRouteWithChildren
   BusesRoute: typeof BusesRoute
+  CondicionesServicioRoute: typeof CondicionesServicioRoute
   ContactoRoute: typeof ContactoRoute
   LineasRoute: typeof LineasRoute
   McpRoute: typeof McpRoute
@@ -653,6 +666,13 @@ declare module '@tanstack/react-router' {
       path: '/buses'
       fullPath: '/buses'
       preLoaderRoute: typeof BusesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/condiciones-servicio': {
+      id: '/condiciones-servicio'
+      path: '/condiciones-servicio'
+      fullPath: '/condiciones-servicio'
+      preLoaderRoute: typeof CondicionesServicioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -923,6 +943,7 @@ const rootRouteChildren: RootRouteChildren = {
   AvisoLegalRoute: AvisoLegalRoute,
   AvisosRoute: AvisosRouteWithChildren,
   BusesRoute: BusesRoute,
+  CondicionesServicioRoute: CondicionesServicioRoute,
   ContactoRoute: ContactoRoute,
   LineasRoute: LineasRoute,
   McpRoute: McpRoute,
