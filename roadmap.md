@@ -21,3 +21,9 @@
 - [x] Cambiar a com.android.arroyobusproyectoindependiente con el nuevo google-services.json.
 - [ ] Comprobar la recepción de una notificación remota real en un teléfono Android (requiere instalar la APK y activar las notificaciones en ese dispositivo).
 - [ ] Confirmar que la APK generada por Gradle (ArroyoBus_prueba_v3.apk, paquete com.android.arroyobusproyectoindependiente) se instala en el teléfono de Mateo; en Android Studio hace falta la API 37 del SDK.
+
+## Recap 2026 para redes
+- [x] Entregar el recap público 2026 en Stories y carrusel (archivos, sin tocar la web).
+
+## Rediseño pendiente
+- [ ] Rehacer la web al estilo de LagunaBUS manteniendo funciones y colores (pedido el 27-12-2026, aún sin empezar).
