@@ -39,7 +39,7 @@ function CondicionesServicio() {
           <h1 className="text-3xl font-bold tracking-tight">Condiciones del Servicio</h1>
         </div>
         <p className="text-muted-foreground mb-12 text-lg">
-          Última actualización: {new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
+          Última actualización: 29 de diciembre de 2026
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed">
@@ -48,7 +48,7 @@ function CondicionesServicio() {
             <p className="text-muted-foreground">
               Las presentes Condiciones del Servicio regulan el uso de ArroyoBus y de las funciones
               que ofrece: el mapa con autobuses en tiempo real, las fichas de paradas y líneas, los
-              horarios, el planificador de viajes, las notificaciones, el asistente de consultas y
+              horarios, el planificador de viajes, las notificaciones, el asistente de consultas, el bot de WhatsApp y
               los datos abiertos (feeds GTFS y GTFS Realtime).
             </p>
             <p className="text-muted-foreground mt-2">
@@ -83,7 +83,8 @@ function CondicionesServicio() {
               La información en tiempo real procede de fuentes de terceros: la API pública de ActioSAE
               (autobuses de Arroyo de la Encomienda), los datos GTFS de AUVASA para el planificador de
               Valladolid a través del repositorio <em>api-auvasa</em> de VallaBus, y las imágenes del
-              mapa de OpenStreetMap.
+              mapa de OpenStreetMap. El bot de WhatsApp usa los datos de api.arroyobus.net y, para el
+              tiempo, los de Open-Meteo.
             </p>
             <p className="text-muted-foreground mt-2">
               Esa información puede llegar con retraso, incompleta, con errores o dejar de llegar.
@@ -123,13 +124,30 @@ function CondicionesServicio() {
               Cualquier persona puede enviar un aviso de lo que está pasando en un autobús. Estos
               mensajes <strong className="text-foreground">no son verificados</strong>: los escribe
               otra gente y ArroyoBus no comprueba si son ciertos. Se publican en la página de avisos y
-              en el canal de Telegram, y se borren automáticamente a los 15 minutos.
+              en el canal de Telegram, y se borran automáticamente a los 15 minutos.
             </p>
             <p className="text-muted-foreground mt-2">
               Al enviar uno, aceptas que se publique de forma pública indicando que procede de
               pasajeros, y te comprometes a no enviar información falsa, spam, datos personales de
               terceros ni contenidos que vulneren la ley. ArroyoBus puede retirar los que incumplan
               estas condiciones.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">5 bis. Bot de WhatsApp</h2>
+            <p className="text-muted-foreground">
+              El bot de WhatsApp (+34 983 18 21 17) permite consultar llegadas, paradas cercanas, rutas directas, líneas, horarios, avisos, autobuses en vivo y el tiempo, guardar paradas, pedir un aviso de llegada, enviar reportes y sugerencias y hablar con una persona. Al usarlo aceptas estas condiciones y las de WhatsApp.
+            </p>
+            <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
+              <li>ArroyoBus no cobra por usarlo; tu operador puede aplicarte el consumo de datos.</li>
+              <li>El aviso de llegada es orientativo: puede llegar tarde, basarse en el horario previsto o no enviarse.</li>
+              <li>La atención personal no es inmediata ni tiene un plazo de respuesta garantizado, y no sirve para emergencias (llama al 112).</li>
+              <li>Los reportes enviados a ArroyoBus no son una reclamación oficial ante el operador ni el Ayuntamiento.</li>
+              <li>No envíes spam, insultos, contenido ilícito ni datos de terceros; el acceso puede bloquearse.</li>
+            </ul>
+            <p className="text-muted-foreground mt-2">
+              El tratamiento de tus datos se explica en la <Link to="/politica-privacidad" className="text-primary underline">Política de Privacidad</Link>. Puedes eliminarlos escribiendo BORRAR.
             </p>
           </section>
 
@@ -175,7 +193,7 @@ function CondicionesServicio() {
             <h2 className="text-xl font-semibold mb-3">9. Propiedad intelectual</h2>
             <p className="text-muted-foreground">
               El código, el diseño y la implementación de ArroyoBus son propiedad de Mateo Fernández
-              Prieto. Los datos y las marcas de terceros (ActioSAE, AUVASA, OpenStreetMap, Google)
+              Prieto. Los datos y las marcas de terceros (ActioSAE, AUVASA, OpenStreetMap, Google, WhatsApp, Meta, Open-Meteo)
               pertenecen a sus respectivos titulares y se citan con fines informativos. No se permite
               copiar o explotar el sitio sin autorización expresa y por escrito.
             </p>
