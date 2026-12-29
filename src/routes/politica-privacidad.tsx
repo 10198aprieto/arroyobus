@@ -31,7 +31,7 @@ function PoliticaPrivacidad() {
           <h1 className="text-3xl font-bold tracking-tight">Política de Privacidad</h1>
         </div>
         <p className="text-muted-foreground mb-12 text-lg">
-          Última actualización: {new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
+          Última actualización: 29 de diciembre de 2026
         </p>
 
         <div className="space-y-8 text-sm leading-relaxed">
@@ -89,9 +89,10 @@ function PoliticaPrivacidad() {
               <li><strong className="text-foreground">Responsabilidad proactiva:</strong> el Responsable asegura el cumplimiento de los anteriores.</li>
             </ul>
             <p className="text-muted-foreground mt-2">
-              Las categorías de datos tratadas son únicamente <strong className="text-foreground">datos
-              identificativos</strong>. En ningún caso se tratan categorías especiales de datos
-              personales en el sentido del artículo 9 del RGPD.
+              Las categorías de datos tratadas son las descritas en el apartado 4 y siguientes, como datos
+              identificativos y de contacto, ubicación cuando la compartes, preferencias de uso y el
+              contenido de tus mensajes. No se solicitan categorías especiales de datos en el sentido del
+              artículo 9 del RGPD; no las incluyas en tus mensajes.
             </p>
           </section>
 
@@ -109,6 +110,7 @@ function PoliticaPrivacidad() {
               <li><strong className="text-foreground">Cuenta y asistente:</strong> si inicias sesión (correo o Google), guardamos tu correo y una única conversación privada vinculada a tu cuenta. Las preguntas se procesan mediante Lovable AI Gateway para responder sobre transporte; no incluyas información sensible. Si pides que te contactemos, guardamos tu nombre, correo y consulta, te enviamos un correo de confirmación y avisamos al equipo en hola@arroyobus.net.</li>
               <li><strong className="text-foreground">Formulario de contacto y opiniones:</strong> nombre, correo y mensaje que nos envíes voluntariamente, solo para responderte.</li>
               <li><strong className="text-foreground">Bot de Telegram:</strong> identificador de chat, comandos, favoritos y suscripciones a alertas, si usas el bot voluntariamente. Se eliminan al darte de baja.</li>
+              <li><strong className="text-foreground">Bot de WhatsApp:</strong> se detalla en el apartado 4 ter.</li>
               <li><strong className="text-foreground">Contadores anónimos:</strong> contamos visitas y, para ArroyoBus Wrapped, qué paradas y líneas se consultan, una vez por sesión y sin identificarte.</li>
               <li><strong className="text-foreground">Datos guardados en tu dispositivo:</strong> favoritos, tarjetas Buscyl, preferencias de panel y notificaciones, tu elección sobre cookies y si has cerrado banners. Se quedan en tu navegador y puedes borrarlos limpiando sus datos.</li>
               <li><strong className="text-foreground">Calle de un autobús:</strong> al abrir la ficha de un bus en el mapa, nuestro servidor consulta a OpenStreetMap (Nominatim) la calle de la posición del bus. No se envía ningún dato tuyo.</li>
@@ -131,12 +133,31 @@ function PoliticaPrivacidad() {
           </section>
 
           <section>
+            <h2 className="text-xl font-semibold mb-3">4 ter. Bot de WhatsApp</h2>
+            <p className="text-muted-foreground">
+              El bot de WhatsApp de ArroyoBus (+34 983 18 21 17) es voluntario y solo trata datos cuando tú le escribes. Los mensajes pasan por WhatsApp (Meta), que aplica además <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer" className="text-primary underline">la política de privacidad de WhatsApp</a>.
+            </p>
+            <ul className="list-disc list-inside text-muted-foreground mt-2 space-y-1">
+              <li><strong className="text-foreground">Número de teléfono:</strong> para responderte y asociar tus preferencias.</li>
+              <li><strong className="text-foreground">Preferencias:</strong> paradas favoritas, casa, trabajo, última parada consultada, fecha de tu último mensaje y avisos de llegada pendientes (vigentes como máximo 1 hora).</li>
+              <li><strong className="text-foreground">Reportes y sugerencias:</strong> la parada, el tipo de problema o el texto que envíes, junto a tu número.</li>
+              <li><strong className="text-foreground">Ubicación:</strong> si la envías, se usa en ese momento para buscar las paradas cercanas y el bot no la guarda, salvo lo indicado sobre la atención personal.</li>
+              <li><strong className="text-foreground">Atención personal:</strong> si eliges «Hablar con un agente», tus mensajes (y la ubicación que envíes en ese modo) se reenvían al WhatsApp del Responsable, donde quedan en la conversación, y el sistema guarda la referencia de cada reenvío junto a tu número.</li>
+              <li><strong className="text-foreground">Estadísticas:</strong> se cuentan las paradas y rutas consultadas sin asociarlas a tu número.</li>
+              <li><strong className="text-foreground">Control técnico:</strong> identificadores de mensajes, para no procesarlos dos veces.</li>
+            </ul>
+            <p className="text-muted-foreground mt-2">
+              Escribe <strong className="text-foreground">BORRAR</strong> al bot y confirma para eliminar tus preferencias, favoritos, avisos, reportes, sugerencias y referencias de atención. Para borrar también la conversación de atención personal, solicítalo por los medios del apartado 8.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-xl font-semibold mb-3">5. Base jurídica y finalidad</h2>
             <p className="text-muted-foreground">
               El tratamiento se basa en el <strong className="text-foreground">consentimiento del
-              interesado</strong> (art. 6.1.a RGPD) para la geolocalización y el bot de Telegram, en
+              interesado</strong> (art. 6.1.a RGPD) para la geolocalización y los bots de Telegram y WhatsApp, en
               la <strong className="text-foreground">ejecución de medidas precontractuales</strong>
-              (art. 6.1.b RGPD) para las consultas recibidas, y en el <strong className="text-foreground">
+              (art. 6.1.b RGPD) para las consultas recibidas, incluidas las que hagas por WhatsApp, y en el <strong className="text-foreground">
               interés legítimo</strong> (art. 6.1.f RGPD) del responsable para garantizar la
               seguridad y el correcto funcionamiento del servicio.
             </p>
@@ -162,6 +183,9 @@ function PoliticaPrivacidad() {
               para la que fueron recabados y, en su caso, durante los plazos legalmente exigidos.
               Los registros técnicos del servidor se conservan, por regla general, un máximo de
               30 días. Los datos del bot de Telegram se eliminan al desuscribirse el usuario.
+              En el bot de WhatsApp, los identificadores de mensajes se eliminan a los 7 días, las
+              referencias de atención personal a los 30 días, y los reportes, sugerencias y
+              preferencias de usuarios inactivos a los 18 meses, o antes si usas BORRAR.
             </p>
             <p className="text-muted-foreground mt-2">
               Con carácter general, y salvo los plazos más breves indicados, los datos personales se
@@ -187,6 +211,8 @@ function PoliticaPrivacidad() {
               <li><strong className="text-foreground">Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublín 4, Irlanda.</li>
               <li><strong className="text-foreground">Lovable Labs Incorporated</strong>, Estocolmo, Suecia (alojamiento, base de datos, correo, estadísticas y asistente).</li>
               <li><strong className="text-foreground">Vercel Inc.</strong> (alojamiento de arroyobus.net) y <strong className="text-foreground">OpenStreetMap Foundation</strong> (mapas y nombres de calles).</li>
+              <li><strong className="text-foreground">WhatsApp Ireland Limited</strong> (Meta), Merrion Road, Dublín 4, D04 X2K5, Irlanda (mensajería del bot de WhatsApp).</li>
+              <li><strong className="text-foreground">Supabase, Inc.</strong> (funciones y base de datos del bot de WhatsApp).</li>
               <li><strong className="text-foreground">Telegram FZ-LLC</strong>, Dubái Media City, Dubái, Emiratos Árabes Unidos.</li>
               <li><strong className="text-foreground">Arsys Internet, S.L.U.</strong>, C/ Madre de Dios, 21, 26004 Logroño (La Rioja), España, CIF B85294916.</li>
             </ul>
